@@ -1,0 +1,15 @@
+after upload custmization in github branch 
+
+enter vps from pc cmd administrator:
+ssh root@72.61.162.77
+pass: Asd1234567@&#
+
+
+
+then write:
+cd /opt/financial_audit_system2
+git pull
+docker compose down
+docker compose up -d --build
+
+
