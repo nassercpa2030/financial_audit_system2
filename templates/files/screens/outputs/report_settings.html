@@ -1,0 +1,573 @@
+{% set lib = report_library_context %}
+<style>
+.report-composer-shell {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+.report-composer-panel,
+.report-preview-panel {
+    direction: rtl;
+}
+.report-composer-panel {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+}
+.report-preview-document {
+    background: #f8fafc;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+    padding: 1rem;
+}
+.report-preview-page {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    min-height: 120px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+.report-preview-page h3 {
+    font-size: 1.1rem;
+    margin-bottom: .75rem;
+}
+.report-library-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: .75rem;
+    margin-bottom: .65rem;
+    background: #fff;
+}
+.report-library-item.is-selected {
+    border-color: #206bc4;
+    box-shadow: 0 0 0 1px rgba(32,107,196,.15);
+}
+.report-library-group summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: .65rem 0;
+}
+.preview-block {
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: .85rem;
+    background: #fbfdff;
+    margin-top: .5rem;
+}
+.preview-empty {
+    color: #64748b;
+    font-size: .9rem;
+}
+@media (max-width: 1100px) {
+    .report-composer-shell {
+        grid-template-columns: 1fr;
+    }
+    .report-composer-panel {
+        position: static;
+        max-height: none;
+    }
+}
+</style>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title mb-1">محرر التقرير</h2>
+            <p class="text-muted mb-0">اختر عناصر التقرير من اللوحة اليسرى وراقب أثرها فورًا على معاينة التقرير.</p>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if not lib %}
+        <div class="alert alert-warning">لم يتم تحميل مكتبة التقرير.</div>
+        {% else %}
+        <div class="alert alert-info mb-4">
+            هذه معاينة حية لتكوين التقرير. التعديل هنا يظهر في المعاينة، وسنضيف الحفظ الدائم في الخطوة التالية.
+        </div>
+
+        <div class="report-composer-shell">
+            <aside class="report-composer-panel">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0">عناصر التقرير</h3>
+                    </div>
+                    <div class="card-body">
+
+                        <details class="report-library-group" open>
+                            <summary>الرأي</summary>
+                            {% for item in lib.opinion_items %}
+                            {% set override = lib.custom_overrides.get(item.code) if lib.custom_overrides else None %}
+{% set item_body = override.body_ar if override and override.body_ar is defined else item.body_ar %}
+<div class="report-library-item js-library-item" data-code="{{ item.code|e }}" data-title="{{ item.title_ar|e }}" data-body="{{ item_body|e }}">
+                                <label class="form-check">
+                                    <input class="form-check-input js-report-selector" type="radio" name="composer_opinion" data-target="opinion" {% if item.code == lib.settings.opinion_code %}checked{% endif %}>
+                                    <span class="form-check-label fw-bold">{{ item.title_ar }}</span>
+                                </label>
+                                <div class="text-muted small mt-1"><code>{{ item.code }}</code></div>
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2 js-edit-item">تعديل</button>
+                                <textarea class="form-control mt-2 d-none js-item-editor" rows="5">{{ item_body }}</textarea>
+                                <button type="button" class="btn btn-sm btn-primary mt-2 d-none js-apply-edit">اعتماد التعديل للمعاينة</button>
+                            </div>
+                            {% endfor %}
+                        </details>
+
+                        <details class="report-library-group" open>
+                            <summary>أساس الرأي</summary>
+                            {% for item in lib.opinion_basis_items %}
+                            {% set override = lib.custom_overrides.get(item.code) if lib.custom_overrides else None %}
+{% set item_body = override.body_ar if override and override.body_ar is defined else item.body_ar %}
+<div class="report-library-item js-library-item" data-code="{{ item.code|e }}" data-title="{{ item.title_ar|e }}" data-body="{{ item_body|e }}">
+                                <label class="form-check">
+                                    <input class="form-check-input js-report-selector" type="radio" name="composer_basis" data-target="basis" {% if item.code == lib.settings.opinion_basis_code %}checked{% endif %}>
+                                    <span class="form-check-label fw-bold">{{ item.title_ar }}</span>
+                                </label>
+                                <div class="text-muted small mt-1"><code>{{ item.code }}</code></div>
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2 js-edit-item">تعديل</button>
+                                <textarea class="form-control mt-2 d-none js-item-editor" rows="5">{{ item_body }}</textarea>
+                                <button type="button" class="btn btn-sm btn-primary mt-2 d-none js-apply-edit">اعتماد التعديل للمعاينة</button>
+                            </div>
+                            {% endfor %}
+                        </details>
+
+                        <details class="report-library-group" open>
+                            <summary>السياسات</summary>
+                            {% for item in lib.policy_items %}
+                            {% set override = lib.custom_overrides.get(item.code) if lib.custom_overrides else None %}
+{% set item_body = override.body_ar if override and override.body_ar is defined else item.body_ar %}
+<div class="report-library-item js-library-item" data-code="{{ item.code|e }}" data-title="{{ item.title_ar|e }}" data-body="{{ item_body|e }}">
+                                <label class="form-check">
+                                    <input class="form-check-input js-report-selector" type="checkbox" data-target="policies" {% if item.code in lib.selected_policy_codes %}checked{% endif %}>
+                                    <span class="form-check-label fw-bold">{{ item.title_ar }}</span>
+                                </label>
+                                <div class="text-muted small mt-1"><code>{{ item.code }}</code></div>
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2 js-edit-item">تعديل</button>
+                                <textarea class="form-control mt-2 d-none js-item-editor" rows="5">{{ item_body }}</textarea>
+                                <button type="button" class="btn btn-sm btn-primary mt-2 d-none js-apply-edit">اعتماد التعديل للمعاينة</button>
+                            </div>
+                            {% endfor %}
+                        </details>
+
+                        <details class="report-library-group" open>
+                            <summary>الإيضاحات</summary>
+                            {% for item in lib.note_items %}
+                            {% set override = lib.custom_overrides.get(item.code) if lib.custom_overrides else None %}
+{% set item_body = override.body_ar if override and override.body_ar is defined else item.body_ar %}
+<div class="report-library-item js-library-item" data-code="{{ item.code|e }}" data-title="{{ item.title_ar|e }}" data-body="{{ item_body|e }}">
+                                <label class="form-check">
+                                    <input class="form-check-input js-report-selector" type="checkbox" data-target="notes" {% if item.code in lib.selected_note_codes %}checked{% endif %}>
+                                    <span class="form-check-label fw-bold">{{ item.title_ar }}</span>
+                                </label>
+                                <div class="text-muted small mt-1"><code>{{ item.code }}</code></div>
+                                <button type="button" class="btn btn-sm btn-outline-primary mt-2 js-edit-item">تعديل</button>
+                                <textarea class="form-control mt-2 d-none js-item-editor" rows="5">{{ item_body }}</textarea>
+                                <button type="button" class="btn btn-sm btn-primary mt-2 d-none js-apply-edit">اعتماد التعديل للمعاينة</button>
+                            </div>
+                            {% endfor %}
+                        </details>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="report-preview-panel">
+                <div class="d-flex justify-content-between align-items-center mb-3 gap-2 flex-wrap">
+                    <div>
+                        <h3 class="mb-1">معاينة التقرير</h3>
+                        <div class="text-muted small">تظهر هنا بنية الوورد الحالية مع العناصر المختارة.</div>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button
+                            type="button"
+                            class="btn btn-outline-primary"
+                            id="save-report-composer"
+                        >
+                            &#1581;&#1601;&#1592; &#1575;&#1604;&#1578;&#1603;&#1608;&#1610;&#1606;
+                        </button>
+
+                        <a
+                            class="btn btn-primary"
+                            id="generate-report-word"
+                            href="/files/{{ file.id }}/reports/docx/download{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}"
+                        >
+                            &#1578;&#1608;&#1604;&#1610;&#1583; Word
+                        </a>
+                    </div>
+                </div>
+
+                <div id="report-composer-save-status" class="alert d-none mb-3"></div>
+                <div class="report-preview-document">
+                    <section class="report-preview-page">
+                        <h3>الغلاف</h3>
+                        <p class="mb-0">{{ file.client_name }}</p>
+                        <p class="text-muted mb-0">{{ file.fiscal_year_label }} ? {{ file.period_end }}</p>
+                    </section>
+
+                    <section class="report-preview-page">
+                        <h3>تقرير مراجع الحسابات</h3>
+                        <div class="preview-block">
+                            <strong>الرأي</strong>
+                            <div data-preview-slot="opinion" class="mt-2 preview-empty"></div>
+                        </div>
+                        <div class="preview-block">
+                            <strong>أساس الرأي</strong>
+                            <div data-preview-slot="basis" class="mt-2 preview-empty"></div>
+                        </div>
+                    </section>
+
+                    <section class="report-preview-page">
+                        <h3>القوائم المالية</h3>
+                        <ul class="mb-0">
+                            <li>قائمة المركز المالي</li>
+                            <li>قائمة الربح أو الخسارة</li>
+                            <li>قائمة التغيرات في حقوق الملكية</li>
+                            <li>قائمة التدفقات النقدية</li>
+                        </ul>
+                    </section>
+
+                    <section class="report-preview-page">
+                        <h3>السياسات</h3>
+                        <div data-preview-slot="policies" class="preview-empty"></div>
+                    </section>
+
+                    <section class="report-preview-page">
+                        <h3>الإيضاحات</h3>
+                        <div data-preview-slot="notes" class="preview-empty"></div>
+                    </section>
+
+                    <section class="report-preview-page">
+                        <h3>اعتماد القوائم</h3>
+                        <p class="text-muted mb-0">سيتم ربط هذا القسم ببيانات الاعتماد لاحقًا.</p>
+                    </section>
+                </div>
+            </main>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+(function () {
+    const labels = {
+        empty: "لم يتم اختيار عنصر بعد.",
+        confirmEdit: "هل تريد اعتماد هذا التعديل في المعاينة؟"
+    };
+
+    function escapeHtml(value) {
+        return String(value || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function renderSingle(target) {
+        const checked = document.querySelector('.js-report-selector[data-target="' + target + '"]:checked');
+        const slot = document.querySelector('[data-preview-slot="' + target + '"]');
+        if (!slot) return;
+        if (!checked) {
+            slot.className = "mt-2 preview-empty";
+            slot.innerHTML = labels.empty;
+            return;
+        }
+        const item = checked.closest(".js-library-item");
+        slot.className = "mt-2";
+        slot.innerHTML =
+            '<div class="fw-bold mb-1">' + escapeHtml(item.dataset.title) + '</div>' +
+            '<div>' + escapeHtml(item.dataset.body).replace(/\n/g, "<br>") + '</div>';
+    }
+
+    function renderCollection(target) {
+        const checked = Array.from(document.querySelectorAll('.js-report-selector[data-target="' + target + '"]:checked'));
+        const slot = document.querySelector('[data-preview-slot="' + target + '"]');
+        if (!slot) return;
+        if (!checked.length) {
+            slot.className = "preview-empty";
+            slot.innerHTML = labels.empty;
+            return;
+        }
+        slot.className = "";
+        slot.innerHTML = checked.map(function (input) {
+            const item = input.closest(".js-library-item");
+            return '<div class="preview-block">' +
+                '<div class="fw-bold mb-1">' + escapeHtml(item.dataset.title) + '</div>' +
+                '<div>' + escapeHtml(item.dataset.body).replace(/\n/g, "<br>") + '</div>' +
+                '</div>';
+        }).join("");
+    }
+
+    function updateSelectedClasses() {
+        document.querySelectorAll(".js-library-item").forEach(function (item) {
+            const input = item.querySelector(".js-report-selector");
+            item.classList.toggle("is-selected", !!input && input.checked);
+        });
+    }
+
+    function refreshPreview() {
+        renderSingle("opinion");
+        renderSingle("basis");
+        renderCollection("policies");
+        renderCollection("notes");
+        updateSelectedClasses();
+    }
+
+    document.querySelectorAll(".js-report-selector").forEach(function (input) {
+        input.addEventListener("change", refreshPreview);
+    });
+
+    document.querySelectorAll(".js-edit-item").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const item = button.closest(".js-library-item");
+            item.querySelector(".js-item-editor").classList.toggle("d-none");
+            item.querySelector(".js-apply-edit").classList.toggle("d-none");
+        });
+    });
+
+    document.querySelectorAll(".js-apply-edit").forEach(function (button) {
+        button.addEventListener("click", function () {
+            if (!window.confirm(labels.confirmEdit)) return;
+            const item = button.closest(".js-library-item");
+            const editor = item.querySelector(".js-item-editor");
+            item.dataset.body = editor.value;
+            refreshPreview();
+        });
+    });
+
+    function collectComposerPayload() {
+        const opinion = document.querySelector('.js-report-selector[data-target="opinion"]:checked');
+        const basis = document.querySelector('.js-report-selector[data-target="basis"]:checked');
+
+        const policyCodes = Array.from(document.querySelectorAll('.js-report-selector[data-target="policies"]:checked'))
+            .map(function (input) { return input.closest(".js-library-item").dataset.code; });
+
+        const noteCodes = Array.from(document.querySelectorAll('.js-report-selector[data-target="notes"]:checked'))
+            .map(function (input) { return input.closest(".js-library-item").dataset.code; });
+
+        const overrides = {};
+        document.querySelectorAll(".js-library-item").forEach(function (item) {
+            const editor = item.querySelector(".js-item-editor");
+            if (!editor) return;
+            const current = editor.value || "";
+
+            overrides[item.dataset.code] = {
+                body_ar: current
+            };
+        });
+
+        return {
+            opinion_code: opinion ? opinion.closest(".js-library-item").dataset.code : null,
+            opinion_basis_code: basis ? basis.closest(".js-library-item").dataset.code : null,
+            selected_policy_codes: policyCodes,
+            selected_note_codes: noteCodes,
+            custom_overrides: overrides
+        };
+    }
+
+    function showSaveStatus(message, success) {
+        const box = document.getElementById("report-composer-save-status");
+        if (!box) return;
+        box.classList.remove("d-none", "alert-success", "alert-danger");
+        box.classList.add(success ? "alert-success" : "alert-danger");
+        box.textContent = message;
+    }
+
+    const saveButton = document.getElementById("save-report-composer");
+    const generateWordButton = document.getElementById("generate-report-word");
+    let composerOperationInProgress = false;
+
+    function setComposerButtonsDisabled(disabled) {
+        if (saveButton) {
+            saveButton.disabled = disabled;
+        }
+
+        if (generateWordButton) {
+            generateWordButton.classList.toggle("disabled", disabled);
+            generateWordButton.setAttribute(
+                "aria-disabled",
+                disabled ? "true" : "false"
+            );
+        }
+    }
+
+    async function saveReportComposer(options) {
+        const settings = options || {};
+        const showSuccessMessage = settings.showSuccessMessage !== false;
+
+        const response = await fetch(
+            "/api/files/{{ file.id }}/report-settings{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(collectComposerPayload())
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        await response.json();
+
+        if (showSuccessMessage) {
+            showSaveStatus(
+                "\u062a\u0645 \u062d\u0641\u0638 \u062a\u0643\u0648\u064a\u0646 \u0627\u0644\u062a\u0642\u0631\u064a\u0631 \u0628\u0646\u062c\u0627\u062d.",
+                true
+            );
+        }
+
+        return true;
+    }
+
+    window.saveReportComposer = saveReportComposer;
+
+    if (saveButton) {
+        saveButton.addEventListener("click", async function () {
+            if (composerOperationInProgress) return;
+
+            composerOperationInProgress = true;
+            setComposerButtonsDisabled(true);
+
+            try {
+                await saveReportComposer();
+            } catch (error) {
+                console.error(
+                    "Failed to save report composer:",
+                    error
+                );
+
+                showSaveStatus(
+                    "\u062a\u0639\u0630\u0631 \u062d\u0641\u0638 \u062a\u0643\u0648\u064a\u0646 \u0627\u0644\u062a\u0642\u0631\u064a\u0631. \u064a\u0631\u062c\u0649 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.",
+                    false
+                );
+            } finally {
+                composerOperationInProgress = false;
+                setComposerButtonsDisabled(false);
+            }
+        });
+    }
+
+    if (generateWordButton) {
+        generateWordButton.addEventListener(
+            "click",
+            async function (event) {
+                event.preventDefault();
+
+                if (composerOperationInProgress) return;
+
+                composerOperationInProgress = true;
+                setComposerButtonsDisabled(true);
+
+                try {
+                    showSaveStatus(
+                        "\u062c\u0627\u0631\u064d \u062d\u0641\u0638 \u062a\u0643\u0648\u064a\u0646 \u0627\u0644\u062a\u0642\u0631\u064a\u0631 \u0642\u0628\u0644 \u062a\u0648\u0644\u064a\u062f Word...",
+                        true
+                    );
+
+                    await saveReportComposer({
+                        showSuccessMessage: false
+                    });
+
+                    const downloadUrl = generateWordButton.href;
+
+                    const downloadResponse = await fetch(downloadUrl, {
+                        method: "GET",
+                        credentials: "same-origin"
+                    });
+
+                    if (!downloadResponse.ok) {
+                        throw new Error(
+                            "DOCX download failed with HTTP "
+                            + downloadResponse.status
+                        );
+                    }
+
+                    const downloadBlob = await downloadResponse.blob();
+                    const objectUrl = window.URL.createObjectURL(downloadBlob);
+                    const downloadLink = document.createElement("a");
+
+                    let downloadFileName = "financial-statements.docx";
+                    const contentDisposition = downloadResponse.headers.get(
+                        "Content-Disposition"
+                    );
+
+                    if (contentDisposition) {
+                        const utf8Match = contentDisposition.match(
+                            /filename\*=UTF-8''([^;]+)/i
+                        );
+                        const basicMatch = contentDisposition.match(
+                            /filename="?([^";]+)"?/i
+                        );
+
+                        if (utf8Match && utf8Match[1]) {
+                            downloadFileName = decodeURIComponent(
+                                utf8Match[1]
+                            );
+                        } else if (basicMatch && basicMatch[1]) {
+                            downloadFileName = basicMatch[1];
+                        }
+                    }
+
+                    downloadLink.href = objectUrl;
+                    downloadLink.download = downloadFileName;
+                    downloadLink.className = "d-none";
+
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    downloadLink.remove();
+
+                    window.setTimeout(function () {
+                        window.URL.revokeObjectURL(objectUrl);
+                    }, 1000);
+
+                    showSaveStatus(
+                        "\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u062a\u0643\u0648\u064a\u0646 \u0648\u062a\u0648\u0644\u064a\u062f \u0645\u0644\u0641 Word \u0628\u0646\u062c\u0627\u062d.",
+                        true
+                    );
+                } catch (error) {
+                    console.error(
+                        "Failed to save report composer before DOCX export:",
+                        error
+                    );
+
+                    showSaveStatus(
+                        "\u062a\u0639\u0630\u0631 \u062d\u0641\u0638 \u062a\u0643\u0648\u064a\u0646 \u0627\u0644\u062a\u0642\u0631\u064a\u0631\u060c \u0648\u0644\u0630\u0644\u0643 \u0644\u0645 \u064a\u062a\u0645 \u062a\u0648\u0644\u064a\u062f \u0645\u0644\u0641 Word.",
+                        false
+                    );
+                } finally {
+                    composerOperationInProgress = false;
+                    setComposerButtonsDisabled(false);
+
+                    const loadingOverlay = document.querySelector(
+                        "[data-page-loading-overlay]"
+                    );
+
+                    if (loadingOverlay) {
+                        loadingOverlay.classList.add("hidden");
+                        loadingOverlay.setAttribute("aria-hidden", "true");
+                        loadingOverlay.style.setProperty(
+                            "display",
+                            "none",
+                            "important"
+                        );
+
+                        window.setTimeout(function () {
+                            loadingOverlay.style.removeProperty("display");
+                        }, 750);
+                    }
+
+                    if (typeof window.hidePageLoading === "function") {
+                        window.hidePageLoading();
+                    }
+                }
+            }
+        );
+    }
+
+    refreshPreview();
+})();
+</script>

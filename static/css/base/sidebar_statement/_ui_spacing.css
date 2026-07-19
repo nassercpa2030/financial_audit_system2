@@ -1,0 +1,98 @@
+/* UI spacing, grids, form layout, and misc utilities */
+
+.form-grid.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 900px) {
+  .form-grid.two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* V.2.7.0 UI cleanup */
+.page-wrapper .container-xl.py-4,
+.page-wrapper .container-fluid.py-4,
+.page-wrapper .container-fluid.app-fluid-shell.py-4 {
+  padding-top: 0.85rem !important;
+  padding-bottom: 1rem !important;
+}
+
+.section-slab,
+.form-section,
+.table-card,
+.card.app-card .card-body {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.overview-stack {
+  gap: 0.8rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.compact-meta-grid .detail-box {
+  min-height: 72px;
+  padding: 0.75rem 0.85rem;
+}
+
+.field-input {
+  width: 100%;
+}
+
+.archive-status-chip,
+.integration-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #0f4c81;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.section-slab-muted {
+  background: #f9fbfd;
+  border-color: #e6edf5;
+  box-shadow: none;
+}
+
+.progress-compact {
+  width: 100%;
+  height: 0.6rem;
+  background: #e8eef6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-compact > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #206bc4 0%, #6aa8ff 100%);
+}
+
+@media (max-width: 1200px) {
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.three-col-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.four-col-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.five-col-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.field-input-inline { min-width: 180px; }
+.row-classification-missing { background: rgba(239, 68, 68, 0.10); }
+.row-classification-partial { background: rgba(250, 204, 21, 0.14); }

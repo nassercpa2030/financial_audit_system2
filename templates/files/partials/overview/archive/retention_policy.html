@@ -1,0 +1,29 @@
+<div class="section-slab shadow-softpanel">
+    <h2>سياسة الاحتفاظ والأرشفة</h2>
+    <p class="muted">أثناء العمل تُحفظ كل نسخ ميزان المراجعة. وعند إغلاق الملف وأرشفة ميزانه، تُحذف كل النسخ السابقة ويُحتفظ فقط بالنسخة الأخيرة بصيغة JSON مع نسخة أصلية مضغوطة، وتُضغط المستندات الداعمة إن وجدت.</p>
+    <div class="detail-grid compact-meta-grid inline-chip-grid mb-3">
+        <div class="detail-box"><span>وضع التخزين الحالي</span><strong>{{ archive_summary.current_storage_mode_label }}</strong></div>
+        <div class="detail-box"><span>JSON نهائي</span><strong>{% if archive_summary.final_json_available %}متوفر{% else %}غير متوفر{% endif %}</strong></div>
+        <div class="detail-box"><span>أرشيف مستندات داعمة</span><strong>{% if archive_summary.supporting_archive_available %}متوفر{% else %}غير متوفر{% endif %}</strong></div>
+        <div class="detail-box"><span>آخر أرشفة</span><strong>{{ archive_summary.archived_at_label }}</strong></div>
+    </div>
+    <div class="submit-row mt-2">
+        {% if archive_summary.can_archive %}
+        <form method="post" action="/files/{{ file.id }}/archive-retention" class="m-0">
+            <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+            <input type="hidden" name="redirect_to" value="{{ archive_redirect_path }}" />
+            <button class="button button-secondary" type="submit">{{ archive_summary.archive_action_label }}</button>
+        </form>
+        {% endif %}
+        {% if archive_summary.can_reopen %}
+        <form method="post" action="/files/{{ file.id }}/reopen-archive" class="m-0">
+            <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+            <input type="hidden" name="redirect_to" value="{{ archive_redirect_path }}" />
+            <button class="button button-primary" type="submit">إعادة فتح الملف وإلغاء الأرشفة</button>
+        </form>
+        {% endif %}
+    </div>
+    {% if not archive_summary.can_archive and not archive_summary.can_reopen %}
+    <p class="muted mb-0">{{ archive_summary.archive_hint }}</p>
+    {% endif %}
+</div>

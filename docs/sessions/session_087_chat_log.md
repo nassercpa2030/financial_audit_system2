@@ -1,0 +1,1 @@
+User asked to finish decomposition finally and to avoid files doing more than one job. The session focused on the last clearly multi-responsibility files in the official branch and converted them into focused internal parts with compatibility wrappers preserved. Targeted regression tests passed after the environment dependencies were installed.

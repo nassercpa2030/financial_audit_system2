@@ -1,0 +1,30 @@
+<script>
+    window.FDS_FILE_CONCURRENCY_TOKEN = {{ ((file.updated_at.isoformat()) if file and file.updated_at else '')|tojson }};
+</script>
+{% if active_section == 'mapping' and standard_model and standard_model.available %}
+<script>
+    window.FDS_STANDARDIZED_CONFIG = {
+        accountMainTabMap: {{ (standard_model.account_main_tab_map or {})|tojson }},
+        accountSubTabMap: {{ (standard_model.account_sub_tab_map or {})|tojson }},
+        accountDetailTabMap: {{ (standard_model.account_detail_tab_map or {})|tojson }},
+    };
+</script>
+{% endif %}
+{% if active_subpage == 'materiality' %}
+<script>
+    window.reviewMaterialityCards = {{ ((review_materiality.get('benchmark_cards', {})) if review_materiality else {})|tojson }};
+</script>
+{% elif active_subpage == 'examination-scope' %}
+<script>
+    window.initialReviewNoteRowUid = {{ (note_row_uid if note_row_uid is defined else '')|tojson }};
+</script>
+{% endif %}
+<script src="/static/js/files/detail_shell_parts/loading.js"></script>
+<script src="/static/js/files/detail_shell_parts/tabs.js"></script>
+<script src="/static/js/files/detail_shell_parts/sidebar.js"></script>
+<script src="/static/js/files/detail_shell_parts/extras.js"></script>
+<script src="/static/js/files/detail_shell_parts/concurrency.js"></script>
+<script src="/static/js/files/detail_shell.js"></script>
+{% for script_path in screen_js_files %}
+<script src="{{ script_path }}"></script>
+{% endfor %}

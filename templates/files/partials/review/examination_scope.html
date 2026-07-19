@@ -1,0 +1,140 @@
+{% else %}
+<div class="section-slab shadow-softpanel mb-4">
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+        <div>
+            <span class="badge bg-blue-lt text-blue">مرحلة المراجعة والتدقيق</span>
+            <h1 class="page-title mt-2">نطاق الفحص وفق الأهمية النسبية</h1>
+            <p class="muted mb-0">تظهر جميع الحسابات هنا. الأحمر = يجب فحصه ولم يعتمد بعد، والأخضر = تم فحصه واعتماده. ويمكن للمراجع إضافة أو استبعاد أي حساب يدويًا.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-outline-primary" href="/files/{{ file.id }}/review/materiality">العودة إلى الأهمية النسبية</a>
+        </div>
+    </div>
+</div>
+
+<div class="detail-grid compact-meta-grid inline-chip-grid mb-3">
+    <div class="detail-box"><span>كل الحسابات</span><strong>{{ scope_summary.row_count or 0 }}</strong></div>
+    <div class="detail-box"><span>يجب فحصها</span><strong>{{ scope_summary.must_review_count or 0 }}</strong></div>
+    <div class="detail-box"><span>تم فحصها</span><strong>{{ scope_summary.completed_count or 0 }}</strong></div>
+    <div class="detail-box"><span>بانتظار الفحص</span><strong>{{ scope_summary.pending_count or 0 }}</strong></div>
+    <div class="detail-box"><span>أهمية الأداء</span><strong>{{ scope_summary.threshold_display or 0 }}</strong></div>
+</div>
+
+<div class="table-responsive section-slab shadow-softpanel">
+    <table class="table table-vcenter card-table app-table">
+        <thead>
+            <tr>
+                <th>الحساب</th>
+                <th>التبويب</th>
+                <th>أساس القياس</th>
+                <th>سبب الإدراج</th>
+                <th>الحالة</th>
+                <th>المرفقات</th>
+                <th>الملاحظات</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in review_scope.rows %}
+            <tr class="{{ row.row_class }}">
+                <td>
+                    <div class="fw-bold">{{ row.account_display }}</div>
+                    <div class="muted">{{ row.account_code }}{% if row.account_name %} — {{ row.account_name }}{% endif %}</div>
+                </td>
+                <td>{{ row.statement_tab }} / {{ row.main_tab }} / {{ row.sub_tab }} / {{ row.detail_tab }}</td>
+                <td>{{ row.measure_display }}</td>
+                <td>{{ row.reason }}</td>
+                <td>
+                    <span class="badge {% if row.review_status == 'completed' %}bg-green-lt text-green{% elif row.must_review %}bg-red-lt text-red{% else %}bg-secondary-lt text-secondary{% endif %}">{{ row.review_status_label }}</span>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-icon btn-outline-secondary btn-sm" data-review-modal-open data-review-row="{{ row.row_uid }}" title="رفع مستندات الفحص">
+                        <i class="ti ti-paperclip"></i>
+                    </button>
+                    <span class="muted">{{ row.document_count }}</span>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-icon btn-outline-secondary btn-sm" data-review-modal-open data-review-row="{{ row.row_uid }}" title="الملاحظات">
+                        <i class="ti ti-message-circle"></i>
+                    </button>
+                    <span class="muted">{{ row.note_count }}</span>
+                </td>
+                <td>
+                    <div class="d-flex gap-1 flex-wrap">
+                        <form method="post" action="/files/{{ file.id }}/review/examination-scope/{{ row.row_uid }}/toggle" class="m-0">
+                            <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+                            {% if row.must_review and row.review_status != 'completed' %}
+                            <button class="btn btn-success btn-sm" type="submit" name="action_name" value="complete">اعتماد الفحص</button>
+                            <button class="btn btn-outline-danger btn-sm" type="submit" name="action_name" value="manual_exclude">إزالة من الفحص</button>
+                            {% elif row.review_status == 'completed' %}
+                            <button class="btn btn-outline-secondary btn-sm" type="submit" name="action_name" value="pending">إعادة فتح الفحص</button>
+                            {% else %}
+                            <button class="btn btn-outline-primary btn-sm" type="submit" name="action_name" value="manual_include">إضافة إلى الفحص</button>
+                            {% endif %}
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="review-modal-backdrop hidden" data-review-modal-backdrop></div>
+{% for row in review_scope.rows %}
+<div class="review-modal hidden" data-review-modal="{{ row.row_uid }}">
+    <div class="review-modal-card shadow-softpanel">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="m-0">{{ row.account_display }}</h3>
+                <div class="muted">{{ row.reason }}</div>
+            </div>
+            <button type="button" class="btn btn-icon btn-outline-secondary" data-review-modal-close><i class="ti ti-x"></i></button>
+        </div>
+        <div class="review-notes-grid">
+            <div>
+                <h4>ملاحظات المراجع</h4>
+                <div class="review-note-list">
+                    {% for note in row.notes if note.type == 'reviewer' %}
+                    <div class="review-note-item"><strong>{{ note.author }}</strong> — {{ note.created_at }}<div>{{ note.text }}</div></div>
+                    {% endfor %}
+                </div>
+                <form method="post" action="/files/{{ file.id }}/review/examination-scope/{{ row.row_uid }}/notes" class="mt-2">
+                    <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+                    <input type="hidden" name="note_type" value="reviewer" />
+                    <textarea class="field-input" name="note_text" rows="3" placeholder="أضف ملاحظة جديدة"></textarea>
+                    <div class="submit-row mt-2"><button class="btn btn-primary btn-sm" type="submit">حفظ الملاحظة</button></div>
+                </form>
+            </div>
+            <div>
+                <h4>اعتماد الجودة / ملاحظات الجودة</h4>
+                <div class="review-note-list">
+                    {% for note in row.notes if note.type == 'quality' %}
+                    <div class="review-note-item"><strong>{{ note.author }}</strong> — {{ note.created_at }}<div>{{ note.text }}</div></div>
+                    {% endfor %}
+                </div>
+                <form method="post" action="/files/{{ file.id }}/review/examination-scope/{{ row.row_uid }}/notes" class="mt-2">
+                    <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+                    <input type="hidden" name="note_type" value="quality" />
+                    <textarea class="field-input" name="note_text" rows="3" placeholder="أضف اعتمادًا أو ملاحظة جودة جديدة"></textarea>
+                    <div class="submit-row mt-2"><button class="btn btn-primary btn-sm" type="submit">حفظ الملاحظة</button></div>
+                </form>
+            </div>
+        </div>
+        <div class="mt-3">
+            <h4>مستندات الفحص</h4>
+            <ul class="mb-2">
+                {% for document in row.documents %}
+                <li>{{ document.name }} — {{ document.uploaded_at }}</li>
+                {% endfor %}
+            </ul>
+            <form method="post" action="/files/{{ file.id }}/review/examination-scope/{{ row.row_uid }}/documents" enctype="multipart/form-data">
+                <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+                <input class="field-input" type="file" name="review_document" />
+                <div class="submit-row mt-2"><button class="btn btn-primary btn-sm" type="submit">رفع مستند</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endif %}

@@ -1,0 +1,38 @@
+{# Permissions tab partial — extracted from access_control.html #}
+<div class="overview-stack">
+    <div class="detail-grid compact-meta-grid">
+        {% for item in role_matrix %}
+        <div class="detail-box">
+            <span>{{ item.role.name_ar }}</span>
+            <strong>{{ item.permission_codes|length }} صلاحية</strong>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% for item in role_matrix %}
+    <form method="post" action="/admin/roles/{{ item.role.code }}/permissions" class="section-slab shadow-softpanel">
+        <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-3">
+            <div>
+                <h2 class="page-title h3 mb-1">صلاحيات دور {{ item.role.name_ar }}</h2>
+                <p class="muted mb-0">فعّل المربع لمنح الصلاحية لهذا الدور، وألغِه لسحبها.</p>
+            </div>
+            <button class="btn btn-primary" type="submit">حفظ صلاحيات هذا الدور</button>
+        </div>
+        <div class="permissions-grid">
+            {% for group in permission_groups %}
+            <div class="permission-group-card">
+                <h3>{{ group.label }}</h3>
+                <div class="permission-list">
+                    {% for permission in group.permissions %}
+                    <label class="permission-item">
+                        <input type="checkbox" name="permission_codes" value="{{ permission.code }}" {% if permission.code in item.permission_codes %}checked{% endif %} />
+                        <span>{{ permission.name_ar }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </form>
+    {% endfor %}
+</div>

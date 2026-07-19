@@ -1,0 +1,134 @@
+:root {
+  --app-bg: #f5f4ff;
+  --app-card: #ffffff;
+  --app-border: #d7d7f0;
+  --app-text: #1e1b3a;
+  --app-muted: #6b6b8a;
+  --app-primary: #4f46e5;
+  --app-primary-soft: #eef2ff;
+  --app-sidebar: #f2f3ff;
+  --app-accent: #3b82f6;
+  --app-shadow: 0 12px 28px rgba(79, 70, 229, 0.10);
+  --app-secondary: #6366f1;
+  --app-secondary-soft: #ede9fe;
+}
+
+html, body {
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.container-xl {
+  max-width: 100% !important;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #faf9ff 0%, #f4f4ff 52%, #eef4ff 100%);
+}
+
+.app-navbar {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(215, 215, 240, 0.85);
+}
+
+.app-brand-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--app-text);
+  line-height: 1.2;
+}
+
+.app-brand-subtitle {
+  font-size: 0.78rem;
+  color: var(--app-muted);
+  margin-top: 0.2rem;
+}
+
+.app-card,
+.page-card,
+.section-slab,
+.form-section,
+.table-card,
+.mapping-row-card,
+.detail-box,
+.app-stat-card {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  box-shadow: var(--app-shadow);
+}
+
+.page-card {
+  padding: 1rem;
+}
+
+.app-card .card-header,
+.card-header-clean {
+  border-bottom: 1px solid rgba(217, 225, 236, 0.9);
+  padding: 0.95rem 1.1rem;
+}
+
+.card-header-clean {
+  background: transparent;
+}
+
+.app-card .card-body {
+  padding: 1rem 1.1rem;
+}
+
+.page-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.muted,
+.text-secondary,
+.sidebar-subtitle,
+.table-caption,
+.description {
+  color: var(--app-muted) !important;
+}
+
+.app-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+
+.app-feature-list i {
+  color: var(--app-primary);
+}
+
+.app-stat-card,
+.detail-box {
+  padding: 0.9rem 1rem;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.app-stat-card span,
+.detail-box span {
+  font-size: 0.78rem;
+  color: var(--app-muted);
+  margin-bottom: 0.3rem;
+}
+
+.app-stat-card strong,
+.detail-box strong {
+  font-size: 1rem;
+  color: var(--app-text);
+}
+

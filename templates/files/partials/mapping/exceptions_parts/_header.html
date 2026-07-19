@@ -1,0 +1,11 @@
+<div class="section-slab shadow-softpanel mb-3">
+    <span class="badge">مراجعة الاستثناءات</span>
+    <h2 class="page-title mt-2">الحسابات التي ما زالت تحتاج قرارًا من المراجع</h2>
+    <p class="muted">هذه الشاشة أصبحت شاشة عمل: يمكنك تعديل التبويب الرئيسي والفرعي مباشرة للحسابات غير المكتملة، مع الاستفادة من أي اقتراحات منقولة أو متراكمة.</p>
+</div>
+<div class="detail-grid compact-meta-grid inline-chip-grid mb-3">
+    <div class="detail-box"><span>استثناءات حالية</span><strong>{{ standard_model.unclassified_rows_count }}</strong></div>
+    <div class="detail-box"><span>صفوف مقترحة محفوظة</span><strong>{{ classification_memory_summary.suggested_rows }}</strong></div>
+    <div class="detail-box"><span>ذاكرة العميل</span><strong>{{ classification_memory_summary.client_entries }}</strong></div>
+    <div class="detail-box"><span>الذاكرة العامة</span><strong>{{ classification_memory_summary.global_entries }}</strong></div>
+</div>

@@ -1,0 +1,26 @@
+                            <div class="section-slab shadow-softpanel">
+                                <span class="badge">الربح المعدل زكويًا</span>
+                                <h2 class="mt-2">تبويب الربح المعدل</h2>
+                                <p class="muted">يفصل هذا التبويب بين صافي الربح المحاسبي وبين الإضافات والحسومات الزكوية للوصول إلى الربح المعدل.</p>
+                                <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+                                    <div class="detail-box"><span>صافي الربح المحاسبي</span><strong>{{ workspace.adjusted_profit.accounting_net_profit or '-' }}</strong></div>
+                                    <div class="detail-box"><span>إجمالي الإضافات</span><strong>{{ workspace.adjusted_profit.additions_total or '-' }}</strong></div>
+                                    <div class="detail-box"><span>إجمالي الحسومات</span><strong>{{ workspace.adjusted_profit.deductions_total or '-' }}</strong></div>
+                                    <div class="detail-box"><span>صافي الربح المعدل</span><strong>{{ workspace.adjusted_profit.adjusted_profit or '-' }}</strong></div>
+                                    <div class="detail-box"><span>الحد الأدنى الوعائي</span><strong>{{ workspace.adjusted_profit.minimum_base_hint or '-' }}</strong></div>
+                                </div>
+                            </div>
+                            <div class="table-card preview-table-card shadow-softpanel">
+                                <div class="table-header"><div><h2>الإضافات الزكوية</h2><p class="muted">تضاف إلى الربح المحاسبي عند الوصول إلى الربح المعدل.</p></div><div class="badge">{{ workspace.adjusted_profit.additions_total or '-' }}</div></div>
+                                <div class="table-wrapper"><table class="data-table"><thead><tr><th>البند</th><th>القيمة</th></tr></thead><tbody>{% for row in workspace.adjusted_profit.additions %}<tr><td>{{ row.label }}</td><td>{{ row.amount or '-' }}</td></tr>{% endfor %}</tbody></table></div>
+                            </div>
+                            <div class="table-card preview-table-card shadow-softpanel">
+                                <div class="table-header"><div><h2>الحسومات الزكوية</h2><p class="muted">تحسم من الربح المحاسبي عند الوصول إلى الربح المعدل.</p></div><div class="badge">{{ workspace.adjusted_profit.deductions_total or '-' }}</div></div>
+                                <div class="table-wrapper"><table class="data-table"><thead><tr><th>البند</th><th>القيمة</th></tr></thead><tbody>{% for row in workspace.adjusted_profit.deductions %}<tr><td>{{ row.label }}</td><td>{{ row.amount or '-' }}</td></tr>{% endfor %}</tbody></table></div>
+                            </div>
+                            {% if workspace.adjusted_profit.loss_carryforward_note %}
+                            <div class="section-slab shadow-softpanel"><p class="muted m-0">{{ workspace.adjusted_profit.loss_carryforward_note }}</p></div>
+                            {% endif %}
+                            <div class="section-slab shadow-softpanel"><ul>{% for note in workspace.adjusted_profit.notes %}<li>{{ note }}</li>{% endfor %}</ul></div>
+
+                            

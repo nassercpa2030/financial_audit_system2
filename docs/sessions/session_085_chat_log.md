@@ -1,0 +1,2 @@
+User asked to continue the decomposition so each file gets closer to a single clear responsibility.
+Assistant split the note registry, access-control repository/core definitions, trial-balance upload/structure routes, TB preview builder, and mapping suggestions into smaller focused modules, then fixed two compatibility regressions and verified the result with compileall, smoke imports, and targeted pytest.

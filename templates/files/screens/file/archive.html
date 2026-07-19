@@ -1,0 +1,11 @@
+<div class="overview-stack">
+    <div class="section-slab shadow-softpanel">
+        <span class="badge">الأرشيف</span>
+        <h1 class="page-title mt-2">أرشيف ميزان المراجعة والمرفقات</h1>
+        <p class="muted">هذه الشاشة مخصصة للأرشيف فقط، وتعرض حالة الاحتفاظ والتحميلات المتعلقة به.</p>
+    </div>
+
+    {% set archive_redirect_path = '/files/' ~ file.id ~ '/archive' %}
+    {% include 'files/partials/overview/archive/retention_policy.html' %}
+    {% include 'files/partials/overview/archive/archive_files.html' %}
+</div>

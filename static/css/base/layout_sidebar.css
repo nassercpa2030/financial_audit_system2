@@ -1,0 +1,84 @@
+.workspace-shell {
+  display: grid;
+  grid-template-columns: minmax(220px, 20%) minmax(0, 80%);
+  gap: 1rem;
+  align-items: start;
+}
+
+.sidebar-panel {
+  background: linear-gradient(180deg, #f4f3ff 0%, #eef4ff 100%);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  padding: 1rem;
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 104px);
+  overflow: auto;
+}
+
+.sidebar-title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0 0 0.4rem;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.sidebar-item {
+  display: block;
+  text-decoration: none;
+  color: var(--app-text);
+  background: rgba(255,255,255,0.78);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.9rem;
+  transition: 0.2s ease;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+  background: #fff;
+  border-color: rgba(79, 70, 229, 0.22);
+  color: var(--app-primary);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.10);
+}
+
+.content-panel {
+  min-width: 0;
+}
+
+.overview-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.section-slab,
+.form-section,
+.table-card {
+  padding: 1rem 1.1rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.single-grid { grid-template-columns: 1fr; }
+.two-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.full-span, .full-width { grid-column: 1 / -1; }
+
+.field-label,
+.form-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+

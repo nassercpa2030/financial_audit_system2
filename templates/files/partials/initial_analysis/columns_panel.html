@@ -1,0 +1,106 @@
+                            {% if tb_preview %}
+                            <div class="tab-panel {% if initial_tab != 'columns' %}hidden{% endif %}" data-tab-panel="initial" data-tab-name="columns">
+                                <form method="post" action="/files/{{ file.id }}/trial-balance/structure" class="form-section shadow-softpanel">
+                                <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+                                    <input type="hidden" name="section" value="initial-analysis" />
+                                    <input type="hidden" name="initial_tab" value="columns" />
+                                    <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+                                    <div class="form-grid two-col-grid">
+                                        <label>
+                                            <span class="field-label">الورقة المعتمدة</span>
+                                            <select name="selected_sheet_name" class="form-select preview-select" data-sheet-selector>
+                                                {% for sheet in tb_preview.sheet_names %}
+                                                <option value="{{ sheet }}" {% if sheet == tb_preview.selected_sheet_name %}selected{% endif %}>{{ sheet }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </label>
+                                        <label>
+                                            <span class="field-label">رقم صف العناوين</span>
+                                            <input type="number" min="1" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" data-header-row-input />
+                                        </label>
+                                    </div>
+                                    <div class="submit-row mt-4">
+                                        <button class="button button-secondary" type="submit" name="submit_action" value="refresh_sheet" data-refresh-button>تحديث النتائج حسب الورقة المختارة</button>
+                                        <button class="button button-primary" type="submit" name="submit_action" value="apply_structure">اعتماد الورقة والهيدر</button>
+                                    </div>
+                                </form>
+
+                                <div class="detail-grid compact-meta-grid inline-chip-grid">
+                                    <div class="detail-box"><span>الورقة المعتمدة</span><strong>{{ tb_preview.selected_sheet_name or '-' }}</strong></div>
+                                    <div class="detail-box"><span>صف العناوين</span><strong>{{ tb_preview.header_detection.header_row_number or '-' }}</strong></div>
+                                    <div class="detail-box"><span>صفوف البيانات بعد الهيدر</span><strong>{{ tb_preview.standardized_preview.data_rows_count }}</strong></div>
+                                    <div class="detail-box"><span>عدد الأعمدة</span><strong>{{ tb_preview.total_columns }}</strong></div>
+                                </div>
+
+                                <div class="table-card preview-table-card shadow-softpanel">
+                                    <div class="table-header">
+                                        <div>
+                                            <h2>نموذج توزيع الرؤوس بعد اعتماد صف العناوين</h2>
+                                            <p class="muted">هذا هو النموذج المنظم الذي سنستخدمه في اختيار الأعمدة.</p>
+                                        </div>
+                                    </div>
+                                    <div class="table-wrapper">
+                                        <table class="data-table preview-data-table header-wrap-table">
+                                            <thead>
+                                                <tr>
+                                                    {% for header in tb_preview.standardized_preview.headers %}<th>{{ header }}</th>{% endfor %}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for row in tb_preview.standardized_preview.rows %}
+                                                <tr>
+                                                    {% for cell in row %}<td class="preview-cell">{{ cell or '-' }}</td>{% endfor %}
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                {% if tb_preview.standardized_preview.standard_model %}
+                                {{ render_balance_summary(tb_preview.standardized_preview.standard_model, 'ملخص المجاميع والفروقات في التحليل الأولي') }}
+                                {% endif %}
+
+                                <section class="card app-card mapping-card">
+                                    <div class="card-header card-header-clean text-center">
+                                        <h2 class="card-title mb-1">اعتماد وربط الأعمدة</h2>
+                                        <p class="text-secondary mb-0">بعد اختيار الورقة والهيدر، سيحاول النظام تعبئة الأعمدة تلقائيًا حسب أسماء الرؤوس وترتيب المدين/الدائن، ثم يمكنك التعديل اليدوي قبل الحفظ.</p>
+                                    </div>
+                                    <div class="card-body">
+                                    <form method="post" action="/files/{{ file.id }}/trial-balance/mapping" class="space-y-4 mapping-form" data-mapping-form>
+                                        <input type="hidden" name="section" value="initial-analysis" />
+                                        <input type="hidden" name="initial_tab" value="columns" />
+                                        <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+                                        <input type="hidden" name="selected_sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+                                        <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+                                        {% for group in tb_preview.mapping_fields %}
+                                        <div class="mapping-row-card">
+                                            <div class="text-center">
+                                                <h3 class="text-base font-black text-slate-900">{{ group.group_label }}</h3>
+                                            </div>
+                                            <div class="mapping-grid">
+                                                {% for field in group.fields %}
+                                                {% set suggested_mapping = tb_preview.standardized_preview.get('suggested_mapping', {}) %}
+                                                {% set chosen_value = tb_preview.standardized_preview.mapping.get(field.key) or suggested_mapping.get(field.key) or '' %}
+                                                <label class="mapping-field">
+                                                    <span class="field-label">{{ field.label }}</span>
+                                                    <select name="{{ field.key }}" class="form-select preview-select w-full" data-field-key="{{ field.key }}" data-suggested-value="{{ chosen_value }}">
+                                                        <option value="">غير محدد</option>
+                                                        {% for option in tb_preview.standardized_preview.column_options %}
+                                                        <option value="{{ option.index }}" {% if chosen_value == (option.index ~ '') %}selected{% endif %}>{{ option.label }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </label>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                        <div class="submit-row mt-5">
+                                            <button class="button button-secondary" type="button" data-apply-auto-mapping>اعتماد الأعمدة المختارة تلقائيًا وحفظها</button>
+                                            <button class="button button-primary" type="submit">حفظ الربط وبناء النموذج المعياري</button>
+                                        </div>
+                                    </form>
+                                    </div>
+                                </section>
+                            </div>
+                            {% endif %}

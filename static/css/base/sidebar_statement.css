@@ -1,0 +1,9 @@
+/* sidebar_statement.css — compatibility wrapper
+   Aggregates all sub-modules from sidebar_statement/ directory.
+   Existing @import url("sidebar_statement.css") continues to work. */
+
+@import url("sidebar_statement/_sidebar_groups.css");
+@import url("sidebar_statement/_table_rows.css");
+@import url("sidebar_statement/_ui_spacing.css");
+@import url("sidebar_statement/_buttons_badges.css");
+@import url("sidebar_statement/_loading_review.css");

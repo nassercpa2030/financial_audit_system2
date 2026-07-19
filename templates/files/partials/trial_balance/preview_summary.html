@@ -1,0 +1,10 @@
+<div class="detail-grid compact-meta-grid inline-chip-grid">
+    <div class="detail-box"><span>اسم الملف</span><strong>{{ tb_preview.file_name }}</strong></div>
+    <div class="detail-box"><span>نوع الملف</span><strong>{{ tb_preview.file_type_label }}</strong></div>
+    <div class="detail-box"><span>الورقة المختارة</span><strong>{{ tb_preview.selected_sheet_name or '-' }}</strong></div>
+    <div class="detail-box"><span>صف العناوين الحالي</span><strong>{{ tb_preview.header_detection.header_row_number or '-' }}</strong></div>
+</div>
+
+{% if tb_preview.standardized_preview.standard_model %}
+{{ render_balance_summary(tb_preview.standardized_preview.standard_model, 'ملخص المجاميع والفروقات لصفحة رفع الميزان') }}
+{% endif %}

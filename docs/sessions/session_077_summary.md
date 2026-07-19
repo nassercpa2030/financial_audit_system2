@@ -1,0 +1,25 @@
+# Session 077 Summary
+
+- Split `app/services/standardized_model/builder.py` into smaller internal mixins:
+  - `builder_support.py`
+  - `builder_rows.py`
+  - `builder_outputs.py`
+  - kept `builder.py` as a thin compatibility wrapper.
+- Split `app/services/tb_parser/preview.py` into smaller internal mixins:
+  - `preview_detection.py`
+  - `preview_builder.py`
+  - `preview_io.py`
+  - kept `preview.py` as a thin compatibility wrapper.
+- Continued template splitting by breaking `templates/files/partials/overview_section.html` into reusable includes:
+  - `overview/header_block.html`
+  - `overview/meta_grid.html`
+  - `overview/partners_panel.html`
+  - `overview/assets_panel.html`
+- Verified project import/bytecode compilation with `python -m compileall app`.
+- Verified targeted tests after installing missing analysis dependency (`sqlalchemy`) in the local analysis environment:
+  - `test_trial_balance_validation_bundle_v340.py`
+  - `test_mapping_workflow_bundle_v310.py`
+  - `test_tab_settings_and_import_bundle_v323.py`
+  - `test_notes_and_zakat_v370.py`
+  - `test_navigation_order_v380.py`
+  - Result: **13 passed**.

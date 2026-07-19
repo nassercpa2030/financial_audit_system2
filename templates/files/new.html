@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إنشاء ملف جديد</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="page app-shell">
+    <header class="navbar navbar-expand-md navbar-light d-print-none app-navbar shadow-sm">
+        <div class="container-xl">
+            <div class="navbar-brand pe-0">
+                <div>
+                    <div class="app-brand-title">إنشاء ملف جديد</div>
+                    <div class="app-brand-subtitle">نقطة بداية الملف الحي داخل النظام المحلي</div>
+                </div>
+            </div>
+            <div class="navbar-nav flex-row order-md-last gap-2">
+                <a class="btn btn-outline-primary" href="/clients/">العملاء</a>
+                <a class="btn btn-outline-primary" href="/files/{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">قائمة الملفات</a>
+                <a class="btn btn-primary" href="/">الرئيسية</a>
+            </div>
+        </div>
+    </header>
+    <div class="page-wrapper">
+        <div class="container-xl py-4">
+            <div class="card app-card mb-4">
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label">المستخدم الحالي</label>
+                            <input type="hidden" name="redirect_to" value="/files/new" />
+                            {% if current_user %}<div class="form-control">{{ current_user.full_name }} — {{ current_user.role.name_ar }}</div>{% else %}<a class="btn btn-primary" href="/auth/login?next=/files/new">تسجيل الدخول</a>{% endif %}
+                        </div>
+                        <div class="col-md-7">
+                            <div class="alert alert-info mb-0">
+                                {% if current_user %}
+                                سيتم ربط الملف بالمنشئ <strong>{{ current_user.full_name }}</strong> وبفريقه الحالي. {{ visibility_scope_label }}
+                                {% else %}
+                                اختر المستخدم أولًا حتى يُحفظ الفريق المالك والمنشئ مع الملف من البداية.
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="card app-card">
+                        <div class="card-header">
+                            <div>
+                                <div class="text-secondary mb-1">بداية الملف الحي</div>
+                                <h1 class="page-title m-0">بيانات الملف الأساسية</h1>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            {% if errors %}
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+                            <form method="post" action="/files/">
+                                <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label">العميل</label><select class="form-select" name="client_id" required><option value="">اختر عميلاً من السجل</option>{% for client in clients %}<option value="{{ client.id }}" {% if form.client_id == (client.id|string) %}selected{% endif %}>{{ client.name_ar }}{% if client.audit_team %} — {{ client.audit_team.name_ar }}{% endif %}</option>{% endfor %}</select><div class="form-hint mt-1">إذا لم تجد العميل، أضفه أولًا من صفحة العملاء.</div></div>
+                                    <div class="col-md-6"><label class="form-label">نهاية الفترة</label><input class="form-control" type="date" name="period_end" value="{{ form.period_end }}" required /></div>
+                                    <div class="col-md-6"><label class="form-label">السنة المالية</label><input class="form-control" type="text" name="fiscal_year_label" value="{{ form.fiscal_year_label }}" required /></div>
+                                    <div class="col-md-6"><label class="form-label">الحالة</label><select class="form-select" name="file_status" required>{% for value, label in status_options %}<option value="{{ value }}" {% if form.file_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+                                    <div class="col-md-6"><label class="form-label">لغة النظام</label><select class="form-select" name="system_language" required>{% for value, label in language_options %}<option value="{{ value }}" {% if form.system_language == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+                                    <div class="col-md-6"><label class="form-label">لغة التقرير</label><select class="form-select" name="report_language" required>{% for value, label in language_options %}<option value="{{ value }}" {% if form.report_language == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+                                    <div class="col-md-6"><label class="form-label">المرجع الخارجي</label><input class="form-control" type="text" name="external_reference" value="{{ form.external_reference }}" /></div>
+                                    <div class="col-md-6"><label class="form-label">اسم المراجع</label><input class="form-control" type="text" name="reviewer_name" value="{{ form.reviewer_name }}" /></div>
+                                    <div class="col-12"><label class="form-label">اسم مدير المراجعة</label><input class="form-control" type="text" name="audit_manager_name" value="{{ form.audit_manager_name }}" /></div>
+                                    <div class="col-12"><label class="form-label">ملخص افتتاحي</label><textarea class="form-control" rows="4" name="notes_summary">{{ form.notes_summary }}</textarea></div>
+                                </div>
+                                <div class="mt-4 d-flex gap-2">
+                                    <a class="btn btn-outline-primary" href="/files/{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">رجوع</a>
+                                    <button class="btn btn-primary" type="submit">حفظ وإنشاء الملف</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card app-card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title mb-3">الهدف من هذه الشاشة</h3>
+                            <ul class="list-unstyled app-feature-list mb-4">
+                                <li><i class="ti ti-check"></i><span>اختيار العميل من سجل دائم بدل تكرار إنشائه</span></li>
+                                <li><i class="ti ti-check"></i><span>فصل لغة النظام عن لغة التقرير</span></li>
+                                <li><i class="ti ti-check"></i><span>ربط الملف منذ البداية بالمنشئ والفريق المالك</span></li>
+                            </ul>
+                            <div class="alert alert-info mb-0">الواجهة الآن تعمل على Tabler كأساس موحد للمشروع كله.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+                            <div class="section-slab shadow-softpanel">
+                                <span class="badge">إيضاح احتسابي</span>
+                                <h2 class="mt-2">إيضاح الزكاة</h2>
+                                <p class="muted">تُبنى هذه الصفحة على وعاء زكوي، وترتبط ببداية ونهاية الفترة المالية وعدد الأيام.</p>
+                            </div>
+                            <div class="detail-grid compact-meta-grid inline-chip-grid">
+                                <div class="detail-box"><span>بداية الفترة</span><strong>{{ workspace.zakat.period_start or '-' }}</strong></div>
+                                <div class="detail-box"><span>نهاية الفترة</span><strong>{{ workspace.zakat.period_end or '-' }}</strong></div>
+                                <div class="detail-box"><span>عدد الأيام</span><strong>{{ workspace.zakat.day_count or '-' }}</strong></div>
+                                <div class="detail-box"><span>نسبة الزكاة للفترة</span><strong>{{ workspace.zakat.zakat_ratio or '-' }}</strong></div>
+                                <div class="detail-box"><span>الوعاء الزكوي النهائي</span><strong>{{ workspace.zakat.zakat_base or '-' }}</strong></div>
+                                <div class="detail-box"><span>الزكاة التقديرية</span><strong>{{ workspace.zakat.zakat_due or '-' }}</strong></div>
+                                <div class="detail-box"><span>الزكاة المعترف بها بالمركز المالي</span><strong>{{ workspace.zakat.zakat_due_recognized_in_bs or '-' }}</strong></div>
+                            </div>
+                            <div class="table-card preview-table-card shadow-softpanel">
+                                <div class="table-header"><div><h2>تفصيل الوعاء الزكوي</h2><p class="muted">إضافات الوعاء تؤخذ من حقوق الملكية والالتزامات طويلة الأجل، والحسومات من الأصول غير المتداولة.</p></div><div class="badge">{{ workspace.zakat_base.zakat_rate or '-' }}</div></div>
+                                <div class="table-wrapper"><table class="data-table"><thead><tr><th>إضافات الوعاء</th><th>القيمة</th></tr></thead><tbody>{% for row in workspace.zakat_base.additions %}<tr><td>{{ row.label }}</td><td>{{ row.amount or '-' }}</td></tr>{% endfor %}<tr class="table-total-row statement-total-row"><td>إجمالي الإضافات</td><td>{{ workspace.zakat_base.additions_total or '-' }}</td></tr></tbody></table></div>
+                                <div class="table-wrapper mt-3"><table class="data-table"><thead><tr><th>حسومات الوعاء</th><th>القيمة</th></tr></thead><tbody>{% for row in workspace.zakat_base.deductions %}<tr><td>{{ row.label }}</td><td>{{ row.amount or '-' }}</td></tr>{% endfor %}<tr class="table-total-row statement-total-row"><td>إجمالي الحسومات</td><td>{{ workspace.zakat_base.deductions_total or '-' }}</td></tr><tr class="table-total-row statement-subtotal-row"><td>الوعاء قبل الحد الأدنى</td><td>{{ workspace.zakat_base.zakat_base_before_minimum or '-' }}</td></tr><tr class="table-total-row statement-total-row"><td>الوعاء النهائي</td><td>{{ workspace.zakat_base.zakat_base_final or '-' }}</td></tr></tbody></table></div>
+                            </div>
+                            <div class="section-slab shadow-softpanel">
+                                <h2>حركة المخصص</h2>
+                                <div class="detail-grid compact-meta-grid inline-chip-grid">
+                                    <div class="detail-box"><span>رصيد أول الفترة</span><strong>{{ workspace.zakat.provision_opening or '-' }}</strong></div>
+                                    <div class="detail-box"><span>رصيد آخر الفترة</span><strong>{{ workspace.zakat.provision_closing or '-' }}</strong></div>
+                                </div>
+                            </div>
+                            <div class="section-slab shadow-softpanel"><ul>{% for note in workspace.zakat.notes %}<li>{{ note }}</li>{% endfor %}</ul></div>
+
+                            

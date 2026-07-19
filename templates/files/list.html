@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ملفات العمل</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="page app-shell">
+    <header class="navbar navbar-expand-md navbar-light d-print-none app-navbar shadow-sm">
+        <div class="container-xl">
+            <div class="navbar-brand pe-0">
+                <div>
+                    <div class="app-brand-title">ملفات العمل</div>
+                    <div class="app-brand-subtitle">مركز متابعة الملفات الحية لكل عميل وفترة مالية</div>
+                </div>
+            </div>
+            <div class="navbar-nav flex-row order-md-last">
+                <a class="btn btn-outline-primary" href="/admin/access-control">الصلاحيات</a>
+                <a class="btn btn-outline-primary" href="/clients/">العملاء</a>
+                <a class="btn btn-primary" href="/files/new{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">إنشاء ملف جديد</a>
+            </div>
+            <div class="collapse navbar-collapse">
+                <div class="navbar-nav">
+                    <a class="nav-link" href="/">الرئيسية</a>
+                    <a class="nav-link active" href="/files/">الملفات</a>
+                    <a class="nav-link" href="/clients/">العملاء</a>
+                    <a class="nav-link" href="/admin/access-control">الأدوار والصلاحيات</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="page-wrapper">
+        <div class="container-xl py-4">
+            <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap mb-4">
+                <div>
+                    <div class="text-secondary mb-1">قاعدة التشغيل اليومية</div>
+                    <h1 class="page-title m-0">قائمة الملفات</h1>
+                </div>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-primary" href="/">العودة للرئيسية</a>
+                    <a class="btn btn-outline-primary" href="/admin/access-control">الصلاحيات</a>
+                    <a class="btn btn-primary" href="/files/new{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">إنشاء ملف جديد</a>
+                </div>
+            </div>
+
+            <div class="card app-card mb-4">
+                <div class="card-body d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                    <div>
+                        <div class="text-secondary mb-1">المستخدم الحالي</div>
+                        {% if current_user %}
+                        <div><strong>{{ current_user.full_name }}</strong> — {{ visibility_scope_label }}</div>
+                        {% else %}
+                        <div class="text-muted">يلزم تسجيل الدخول أولًا لعرض الملفات.</div>
+                        {% endif %}
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        {% if current_user %}
+                        <form method="post" action="/auth/logout" class="m-0">
+                            <input type="hidden" name="redirect_to" value="/auth/login" />
+                            <button class="btn btn-outline-danger" type="submit">تسجيل الخروج</button>
+                        </form>
+                        {% else %}
+                        <a class="btn btn-primary" href="/auth/login?next=/files/">تسجيل الدخول</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% if files %}
+            <div class="row g-3 mb-4">
+                <div class="col-sm-4"><div class="app-stat-card"><span>إجمالي الملفات الظاهرة</span><strong>{{ files|length }}</strong></div></div>
+                <div class="col-sm-4"><div class="app-stat-card"><span>ملفات بها ميزان مرفوع</span><strong>{{ files|selectattr('trial_balance_original_name')|list|length }}</strong></div></div>
+                <div class="col-sm-4"><div class="app-stat-card"><span>نطاق الرؤية</span><strong>{{ current_user.role.name_ar if current_user else 'عرض عام' }}</strong></div></div>
+            </div>
+            <div class="card app-card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title mb-1">سجل الملفات</h3>
+                        <div class="text-secondary">كل صف يمثل ملفًا حيًا يمكن فتحه ومتابعة مراحل العمل داخله.</div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-vcenter card-table table-nowrap app-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الملف</th>
+                                <th>اسم العميل</th>
+                                <th>صفحة العميل</th>
+                                <th>الفريق المالك</th>
+                                <th>المنشئ</th>
+                                <th>نهاية الفترة</th>
+                                <th>السنة المالية</th>
+                                <th>الحالة</th>
+                                <th>ميزان المراجعة</th>
+                                <th>فتح الملف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for file in files %}
+                            <tr>
+                                <td>#{{ file.id }}</td>
+                                <td><strong>{{ file.client_name }}</strong></td>
+                                <td>{% if file.client_id %}<a class="btn btn-sm btn-outline-primary" href="/clients/{{ file.client_id }}{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">العميل</a>{% else %}—{% endif %}</td>
+                                <td>{{ file.owner_team.name_ar if file.owner_team else '—' }}</td>
+                                <td>{{ file.created_by_user.full_name if file.created_by_user else '—' }}</td>
+                                <td>{{ file.period_end }}</td>
+                                <td>{{ file.fiscal_year_label }}</td>
+                                <td><span class="badge bg-blue-lt text-blue">{{ workflow.get_status_label(file) }}</span></td>
+                                <td>
+                                    {% if file.trial_balance_original_name %}
+                                        <span class="badge bg-green-lt text-green">مرفوع</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary-lt text-secondary">بانتظار الرفع</span>
+                                    {% endif %}
+                                </td>
+                                <td><a class="btn btn-sm btn-primary" href="/files/{{ file.id }}{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">فتح</a></td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <div class="card app-card empty-state-card">
+                <div class="card-body text-center py-5">
+                    <h2 class="mb-2">لا توجد ملفات ضمن النطاق الحالي</h2>
+                    <p class="text-secondary mb-4">أنشئ ملفًا من خلال مستخدم تشغيلي مرتبط بفريق، أو بدّل المستخدم الحالي لمراجعة نطاق رؤية مختلف.</p>
+                    <a class="btn btn-primary" href="/files/new{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">إنشاء ملف جديد</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+                            <div class="section-slab shadow-softpanel">
+                                <span class="badge">قائمة المركز المالي</span>
+                                <h2 class="mt-2">البيان ← الإيضاح ← الرصيد كما في نهاية الفترة{% if show_comparative %} ← سنة المقارنة{% endif %}</h2>
+                                <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+                                    <div class="detail-box"><span>إجمالي الأصول</span><strong>{{ workspace.balance_sheet.summary.assets_total or '-' }}</strong></div>
+                                    <div class="detail-box"><span>إجمالي الخصوم</span><strong>{{ workspace.balance_sheet.summary.liabilities_total or '-' }}</strong></div>
+                                    <div class="detail-box"><span>إجمالي حقوق الملكية</span><strong>{{ workspace.balance_sheet.summary.equity_total or '-' }}</strong></div>
+                                    <div class="detail-box"><span>إجمالي الخصوم وحقوق الملكية</span><strong>{{ workspace.balance_sheet.summary.liabilities_and_equity_total or '-' }}</strong></div>
+                                    <div class="detail-box"><span>حالة المعادلة</span><strong>{{ workspace.balance_sheet.summary.equation_status or '-' }}</strong></div>
+                                </div>
+                            </div>
+                            <div class="table-card preview-table-card shadow-softpanel">
+                                <div class="table-wrapper">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>البيان</th>
+                                                <th>إيضاح</th>
+                                                <th>{{ workspace.notes_payload.fiscal_year_label or file.fiscal_year_label }}</th>
+                                                {% if show_comparative %}<th>{{ workspace.notes_payload.comparative_label or 'مقارن' }}</th>{% endif %}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for section in workspace.balance_sheet.sections %}
+                                            <tr class="table-total-row statement-main-row {% if section.title in ['الأصول', 'الموجودات'] %}is-assets{% elif section.title in ['الخصوم', 'المطلوبات'] %}is-liabilities{% else %}is-equity{% endif %}"><td colspan="2" class="statement-main-cell">{{ section.title }}</td><td>{{ section.closing_total or '-' }}</td>{% if show_comparative %}<td>{{ section.opening_total or '-' }}</td>{% endif %}</tr>
+                                                {% for group in section.groups %}
+                                                <tr class="table-group-row statement-sub-row"><td colspan="2" class="statement-sub-cell">{{ group.title }}</td><td></td>{% if show_comparative %}<td></td>{% endif %}</tr>
+                                                    {% for line in group.lines %}
+                                                    <tr class="statement-detail-row">
+                                                        <td>{{ line.label }}</td>
+                                                        <td>{{ line.note_ref or '-' }}</td>
+                                                        <td>{{ line.closing_total or '-' }}</td>
+                                                        {% if show_comparative %}<td>{{ line.opening_total or '-' }}</td>{% endif %}
+                                                    </tr>
+                                                    {% endfor %}
+                                                <tr class="table-total-row statement-subtotal-row"><td colspan="2">إجمالي {{ group.title }}</td><td>{{ group.closing_total or '-' }}</td>{% if show_comparative %}<td>{{ group.opening_total or '-' }}</td>{% endif %}</tr>
+                                                {% endfor %}
+                                            <tr class="table-total-row statement-total-row {% if section.title in ['الأصول', 'الموجودات'] %}is-assets{% elif section.title in ['الخصوم', 'المطلوبات'] %}is-liabilities{% else %}is-equity{% endif %}"><td colspan="2">إجمالي {{ section.title }}</td><td>{{ section.closing_total or '-' }}</td>{% if show_comparative %}<td>{{ section.opening_total or '-' }}</td>{% endif %}</tr>
+                                            {% endfor %}
+                                            <tr class="table-total-row statement-total-row is-equity"><td colspan="2">إجمالي الخصوم وحقوق الملكية</td><td>{{ workspace.balance_sheet.summary.liabilities_and_equity_total or '-' }}</td>{% if show_comparative %}<td>{{ workspace.balance_sheet.summary.opening_liabilities_and_equity_total or '-' }}</td>{% endif %}</tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>

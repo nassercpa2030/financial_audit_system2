@@ -1,0 +1,137 @@
+/* Table row striping & statement hierarchy styles */
+
+/* V.2.6.2 review UX */
+.app-table tbody tr:nth-child(odd),
+.data-table tbody tr:nth-child(odd),
+.min-w-full tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.app-table tbody tr:nth-child(even),
+.data-table tbody tr:nth-child(even),
+.min-w-full tbody tr:nth-child(even) {
+  background: #f8fbff;
+}
+
+.app-table tbody tr:hover,
+.data-table tbody tr:hover,
+.min-w-full tbody tr:hover {
+  background: #eef5ff;
+}
+
+.statement-main-row td,
+.table-total-row td.statement-main-cell {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f4c81;
+  background: #eaf4ff !important;
+}
+
+.statement-sub-row td,
+.table-group-row td.statement-sub-cell {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #7a4b00;
+  background: #fff3de !important;
+}
+
+.statement-detail-row td {
+  font-size: 0.88rem;
+  color: var(--app-text);
+}
+
+.statement-total-row td,
+.table-total-row td {
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.statement-total-row.is-assets td, .table-total-row.is-assets td { color: #0f4c81; background: #edf6ff !important; }
+.statement-total-row.is-liabilities td, .table-total-row.is-liabilities td { color: #8a4700; background: #fff2e5 !important; }
+.statement-total-row.is-equity td, .table-total-row.is-equity td { color: #216a3a; background: #ebfff1 !important; }
+
+.bulk-row-checkbox {
+  width: 1rem; height: 1rem;
+}
+
+.top-home-button {
+  min-width: 120px;
+}
+
+/* V.2.6.3 statements and notes refinement */
+.statement-total-note {
+  color: #0f4c81;
+  font-weight: 800;
+}
+
+/* V.2.7.0 refined table row striping */
+.table-responsive .app-table tbody tr:nth-child(odd),
+.table-wrapper .data-table tbody tr:nth-child(odd) {
+  background: rgba(32, 107, 196, 0.025);
+}
+
+.table-responsive .app-table tbody tr:nth-child(even),
+.table-wrapper .data-table tbody tr:nth-child(even) {
+  background: rgba(246, 166, 59, 0.025);
+}
+
+.table-responsive .app-table tbody tr:hover,
+.table-wrapper .data-table tbody tr:hover {
+  background: rgba(32, 107, 196, 0.08);
+}
+
+.statement-main-row td,
+.statement-main-cell {
+  font-size: 1rem !important;
+  font-weight: 800;
+  color: #8a4b00;
+  background: #fff3df !important;
+}
+
+.statement-sub-row td,
+.statement-sub-cell,
+.statement-subtotal-row td {
+  font-size: 0.92rem !important;
+  font-weight: 700;
+  color: #0f4c81;
+  background: #eaf4ff !important;
+}
+
+.statement-detail-row td {
+  font-size: 0.86rem !important;
+  color: #223548;
+}
+
+.table-wrapper .data-table tbody tr.statement-detail-row:nth-of-type(odd) td {
+  background: rgba(32, 107, 196, 0.035) !important;
+}
+
+.table-wrapper .data-table tbody tr.statement-detail-row:nth-of-type(even) td {
+  background: rgba(246, 166, 59, 0.05) !important;
+}
+
+.statement-subtotal-row td {
+  border-bottom: 2px solid #c7d9ef !important;
+}
+
+.statement-total-row td,
+.statement-total-note {
+  font-weight: 800;
+}
+
+.statement-total-row.is-assets td {
+  color: #8a4b00;
+  background: #fff7e7 !important;
+}
+
+.statement-total-row.is-liabilities td,
+.statement-main-row.is-liabilities td {
+  color: #8b1e3f;
+  background: #fff0f4 !important;
+}
+
+.statement-total-row.is-equity td,
+.statement-main-row.is-equity td {
+  color: #196b2b;
+  background: #eefbf0 !important;
+}

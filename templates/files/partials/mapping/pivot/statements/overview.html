@@ -1,0 +1,17 @@
+<div class="tab-panel" data-tab-panel="statement-sheets" data-tab-name="overview">
+    <div class="detail-grid compact-meta-grid mb-4">
+        {% for card in preliminary_statements.overview_cards %}
+        <div class="detail-box"><span>{{ card.title }}</span><strong>{{ card.closing }}</strong><small class="balance-note">افتتاحي {{ card.opening }}</small></div>
+        {% endfor %}
+        <div class="detail-box"><span>فارق المركز المالي</span><strong>{{ preliminary_statements.balance_sheet.summary.closing_difference }}</strong><small class="balance-note">{{ preliminary_statements.balance_sheet.summary.closing_status }}</small></div>
+        <div class="detail-box"><span>صافي نتيجة الفترة</span><strong>{{ preliminary_statements.income_statement.summary.net_result_closing }}</strong><small class="balance-note">{{ preliminary_statements.income_statement.summary.closing_result_label }}</small></div>
+    </div>
+    <div class="section-slab shadow-softpanel">
+        <h2>ملاحظات على القوائم الأولية</h2>
+        <ul class="mb-0">
+            {% for note in preliminary_statements.notes %}
+            <li>{{ note }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

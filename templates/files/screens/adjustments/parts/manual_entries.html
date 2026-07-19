@@ -1,0 +1,106 @@
+    <div class="section-slab shadow-softpanel">
+        <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-3">
+            <div>
+                <h2 class="page-title mb-1">إنشاء قيود العمل</h2>
+                <p class="muted mb-0">ابدأ بقيد افتتاحي إذا كان الفرق يخص أول المدة، أو قيد حركة إذا كان الفرق يخص حركات الفترة الحالية.</p>
+            </div>
+            <div class="detail-grid compact-meta-grid inline-chip-grid">
+                <a href="#manual-opening-adjustment" class="button button-primary">إنشاء قيد افتتاحي</a>
+                <a href="#manual-movement-adjustment" class="button button-secondary">إنشاء قيد حركة</a>
+            </div>
+        </div>
+
+        <div class="detail-grid compact-meta-grid inline-chip-grid">
+            <details class="section-slab bg-slate-50 border border-slate-200" id="manual-opening-adjustment">
+                <summary class="cursor-pointer list-none">
+                <div class="mb-2">
+                    <span class="badge bg-blue-lt text-blue">افتتاحي</span>
+                    <h3 class="page-title mt-2 mb-1">إنشاء قيد تسوية افتتاحي</h3>
+                    <p class="muted mb-0">يؤثر هذا القيد على الافتتاحي المعدل فقط، ثم يعاد احتساب الرصيد النهائي المعدل.</p>
+                </div>
+                </summary>
+                <form method="post" action="/files/{{ file.id }}/adjustments/create-manual" class="space-y-3">
+                    <input type="hidden" name="balance_layer" value="opening" />
+                    <div class="detail-grid compact-meta-grid inline-chip-grid">
+                        <div>
+                            <label class="form-label">الحساب المصدر (دائن)</label>
+                            <select class="form-select w-full" name="source_account_ref" required>
+                                <option value="">اختر الحساب المصدر</option>
+                                {% for option in adjustments.account_options %}
+                                <option value="{{ option.account_code }}||{{ option.account_name }}">{{ option.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">الحساب الوجهة (مدين)</label>
+                            <select class="form-select w-full" name="target_account_ref" required>
+                                <option value="">اختر الحساب الوجهة</option>
+                                {% for option in adjustments.account_options %}
+                                <option value="{{ option.account_code }}||{{ option.account_name }}">{{ option.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="detail-grid compact-meta-grid inline-chip-grid">
+                        <div>
+                            <label class="form-label">المبلغ</label>
+                            <input class="form-control" type="number" step="0.01" min="0" name="amount" required />
+                        </div>
+                        <div>
+                            <label class="form-label">البيان</label>
+                            <input class="form-control" type="text" name="entry_description" value="قيد تسوية افتتاحي" />
+                        </div>
+                    </div>
+                    <div class="submit-row">
+                        <button type="submit" class="button button-primary">إنشاء واعتماد القيد الافتتاحي</button>
+                    </div>
+                </form>
+            </details>
+
+            <details class="section-slab bg-slate-50 border border-slate-200" id="manual-movement-adjustment">
+                <summary class="cursor-pointer list-none">
+                <div class="mb-2">
+                    <span class="badge bg-purple-lt text-purple">حركات</span>
+                    <h3 class="page-title mt-2 mb-1">إنشاء قيد تسوية للحركات</h3>
+                    <p class="muted mb-0">يؤثر هذا القيد على الحركات المعدلة فقط، ويبقي الافتتاحي كما هو.</p>
+                </div>
+                </summary>
+                <form method="post" action="/files/{{ file.id }}/adjustments/create-manual" class="space-y-3">
+                    <input type="hidden" name="balance_layer" value="movement" />
+                    <div class="detail-grid compact-meta-grid inline-chip-grid">
+                        <div>
+                            <label class="form-label">الحساب المصدر (دائن)</label>
+                            <select class="form-select w-full" name="source_account_ref" required>
+                                <option value="">اختر الحساب المصدر</option>
+                                {% for option in adjustments.account_options %}
+                                <option value="{{ option.account_code }}||{{ option.account_name }}">{{ option.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">الحساب الوجهة (مدين)</label>
+                            <select class="form-select w-full" name="target_account_ref" required>
+                                <option value="">اختر الحساب الوجهة</option>
+                                {% for option in adjustments.account_options %}
+                                <option value="{{ option.account_code }}||{{ option.account_name }}">{{ option.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="detail-grid compact-meta-grid inline-chip-grid">
+                        <div>
+                            <label class="form-label">المبلغ</label>
+                            <input class="form-control" type="number" step="0.01" min="0" name="amount" required />
+                        </div>
+                        <div>
+                            <label class="form-label">البيان</label>
+                            <input class="form-control" type="text" name="entry_description" value="قيد تسوية حركة" />
+                        </div>
+                    </div>
+                    <div class="submit-row">
+                        <button type="submit" class="button button-primary">إنشاء واعتماد قيد الحركة</button>
+                    </div>
+                </form>
+            </details>
+        </div>
+    </div>

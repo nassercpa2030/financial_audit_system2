@@ -1,0 +1,38 @@
+<div class="section-slab shadow-softpanel mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="badge">{{ active_nav_group.label if active_nav_group else "الجلسة المحلية الحالية" }}</span>
+            <div class="mt-2">
+                <h2 class="page-title-inline">{{ page_title }}</h2>
+            {% if current_user %}
+                <strong>{{ current_user.full_name }}</strong> — {{ current_user.role.name_ar }}{% if current_user.team %} / {{ current_user.team.name_ar }}{% endif %}
+                <div class="muted mt-1">{{ visibility_scope_label }}</div>
+            {% else %}
+                <strong>لا يوجد مستخدم تشغيلي محدد</strong>
+                <div class="muted mt-1">يمكنك اختيار المستخدم من قائمة الملفات ثم العودة.</div>
+            {% endif %}
+            </div>
+        </div>
+        <div class="d-flex flex-column align-items-end gap-2">
+            <form method="post" action="/files/{{ file.id }}/settings/comparison-visibility" class="m-0">
+                <input type="hidden" name="redirect_to" value="{{ active_nav_item.url if active_nav_item else '/files/' ~ file.id ~ '/overview' }}" />
+                <label class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" name="show_comparative_columns" value="1" {% if file.show_comparative_columns %}checked{% endif %} onchange="this.form.submit()">
+                    <span class="form-check-label">إظهار سنة المقارنة في القوائم والإيضاحات</span>
+                </label>
+                <div class="muted text-end mt-1">يبقى هذا الخيار متاحًا في كل صفحات الملف. عند إلغائه تُخفى المقارنة من كل القوائم والإيضاحات باستثناء إيضاح الأصول الثابتة.</div>
+            </form>
+            <div class="section-slab section-slab-muted w-100 text-end">
+                <div class="fw-semibold">آخر تعديل معروف</div>
+                <div class="muted mt-1">{{ latest_activity.actor_name if latest_activity else "—" }} — {{ latest_activity.created_at_display if latest_activity else "—" }}</div>
+                <div class="muted mt-1">{{ latest_activity.summary if latest_activity else "لا توجد أحداث بعد." }}</div>
+            </div>
+            {% if current_user %}
+            <form method="post" action="/auth/logout" class="m-0">
+                <input type="hidden" name="redirect_to" value="/files/{{ file.id }}?section={{ active_section }}{% if file.trial_balance_selected_sheet %}&sheet_name={{ file.trial_balance_selected_sheet }}{% endif %}{% if file.trial_balance_header_row_index is not none %}&header_row_number={{ file.trial_balance_header_row_index + 1 }}{% endif %}&initial_tab={{ initial_tab }}&standardized_tab={{ standardized_tab }}" />
+                <button class="btn btn-outline-danger" type="submit">مسح المستخدم الحالي</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>

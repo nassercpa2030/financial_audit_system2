@@ -1,0 +1,70 @@
+<div class="section-slab shadow-softpanel">
+    <h2>إعدادات الإطار والملف الضريبي</h2>
+    <form method="post" action="/files/{{ file.id }}/settings/reporting-profile" class="form-grid two-col-grid mt-3">
+        <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+        <input type="hidden" name="redirect_to" value="/files/{{ file.id }}/profile" />
+        <div>
+            <label class="field-label">الدولة</label>
+            <select name="country_code" class="field-input">
+                {% for code, label in country_options %}
+                <option value="{{ code }}" {% if (file.country_code or 'SA') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">الإطار المحاسبي</label>
+            <select name="reporting_framework" class="field-input">
+                {% for code, label in framework_options %}
+                <option value="{{ code }}" {% if (file.reporting_framework or 'SOCPA_IFRS') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">الملف الضريبي</label>
+            <select name="tax_profile" class="field-input">
+                {% for code, label in tax_profile_options %}
+                <option value="{{ code }}" {% if (file.tax_profile or 'zakat') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">طريقة ترحيل الأرباح المبقاة</label>
+            <select name="retained_earnings_method" class="field-input">
+                {% for code, label in retained_earnings_method_options %}
+                <option value="{{ code }}" {% if (file.retained_earnings_method or 'after_zakat_direct') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">لغة التقرير</label>
+            <select name="report_language" class="field-input">
+                <option value="ar" {% if file.report_language == 'ar' %}selected{% endif %}>العربية</option>
+                <option value="en" {% if file.report_language == 'en' %}selected{% endif %}>English</option>
+            </select>
+        </div>
+        <div>
+            <label class="field-label">لغة النظام</label>
+            <select name="system_language" class="field-input">
+                <option value="ar" {% if file.system_language == 'ar' %}selected{% endif %}>العربية</option>
+                <option value="en" {% if file.system_language == 'en' %}selected{% endif %}>English</option>
+            </select>
+        </div>
+        <div>
+            <label class="field-label">نوع فترة الزكاة</label>
+            <select name="zakat_period_mode" class="field-input">
+                {% for code, label in zakat_period_mode_options %}
+                <option value="{{ code }}" {% if (file.zakat_period_mode or 'normal') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">بداية الفترة الزكوية اليدوية</label>
+            <input class="field-input" type="date" name="zakat_period_start_override" value="{{ display_labels.zakat_period_start_override }}" />
+            <div class="muted mt-1">تُستخدم عند اختيار سنة مطولة أو قصيرة. وفي الوضع العادي تُحسب تلقائيًا من بداية الفترة إلى نهايتها.</div>
+        </div>
+        <div class="submit-row" style="grid-column: 1 / -1;">
+            <button class="button button-primary" type="submit">حفظ إعدادات الملف</button>
+        </div>
+    </form>
+    <p class="muted mt-3 mb-0">سيؤثر هذا الإعداد لاحقًا على منطق الزكاة/الضريبة، وعلى طريقة ترحيل أرباح (خسائر) مبقاة، وعلى قوالب العرض متعددة اللغات.</p>
+</div>

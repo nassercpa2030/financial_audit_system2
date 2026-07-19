@@ -1,0 +1,57 @@
+.bulk-toolbar-card {
+  border-radius: 18px;
+  padding: 0.9rem;
+  border: 1px solid var(--app-border);
+  margin-bottom: 0.9rem;
+}
+.bulk-toolbar-card-info { background: #f3f8ff; border-color: #cfe0fb; }
+.bulk-toolbar-card-warning { background: #fff8eb; border-color: #f4d8a2; }
+.bulk-toolbar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.bulk-toolbar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 220px;
+  gap: 0.75rem;
+  align-items: end;
+}
+.bulk-toolbar-grid-exceptions {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 260px;
+}
+.bulk-toolbar-action { display: flex; align-items: end; }
+.inline-action-stack {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.manual-row-highlight td { background: #fff8eb; }
+.manual-row-editor-row td { background: #fffcf5; }
+.manual-row-editor {
+  display: grid;
+  gap: 0.75rem;
+}
+.manual-row-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+@media (max-width: 1100px) {
+  .bulk-toolbar-grid,
+  .bulk-toolbar-grid-exceptions,
+  .manual-row-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .bulk-toolbar-grid,
+  .bulk-toolbar-grid-exceptions,
+  .manual-row-grid {
+    grid-template-columns: 1fr;
+  }
+}

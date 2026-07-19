@@ -1,0 +1,9 @@
+{% set review_materiality = review_materiality or {} %}
+{% set review_scope = review_scope or {} %}
+{% set scope_summary = review_scope.summary or {} %}
+
+{% if active_subpage == 'materiality' %}
+{% include "files/partials/review/materiality.html" %}
+{% else %}
+{% include "files/partials/review/examination_scope.html" %}
+{% endif %}

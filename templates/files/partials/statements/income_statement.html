@@ -1,0 +1,55 @@
+                            <div class="section-slab shadow-softpanel">
+                                <span class="badge">IFRS 18</span>
+                                <h2 class="mt-2">قائمة الربح أو الخسارة وفق الفئات المعيارية</h2>
+                                <p class="muted">تعرض القائمة وفق IFRS 18: فئة تشغيلية، ثم استثمارية، ثم تمويلية، ثم النتيجة النهائية. البنود المفصلة هنا مسحوبة من النموذج المعياري وتُظهر العناوين التجميعية قبل المجاميع النهائية.</p>
+                                <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+                                    <div class="detail-box"><span>الإيرادات</span><strong>{{ workspace.income_statement.summary.revenues or '-' }}</strong></div>
+                                    <div class="detail-box"><span>الربح التشغيلي</span><strong>{{ workspace.income_statement.summary.operating_profit or '-' }}</strong></div>
+                                    <div class="detail-box"><span>{{ workspace.income_statement.summary.profit_before_financing_and_tax_label or 'الربح قبل التمويل والتسويات الضريبية' }}</span><strong>{{ workspace.income_statement.summary.profit_before_financing_and_tax or '-' }}</strong></div>
+                                    <div class="detail-box"><span>{{ workspace.income_statement.summary.profit_before_tax_label or 'الربح قبل الزكاة' }}</span><strong>{{ workspace.income_statement.summary.profit_before_tax or '-' }}</strong></div>
+                                    <div class="detail-box"><span>{{ workspace.income_statement.summary.net_result_label or 'صافي الربح' }}</span><strong>{{ workspace.income_statement.summary.net_profit or '-' }}</strong></div>
+                                </div>
+                            </div>
+                            <div class="table-card preview-table-card shadow-softpanel">
+                                <div class="table-wrapper">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>البيان</th>
+                                                <th>إيضاح</th>
+                                                <th>{{ workspace.notes_payload.fiscal_year_label or file.fiscal_year_label }}</th>
+                                                {% if show_comparative %}<th>{{ workspace.notes_payload.comparative_label or 'مقارن' }}</th>{% endif %}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for row in workspace.income_statement.rows %}
+                                                {% if row.type == 'section' %}
+                                                <tr class="table-group-row statement-main-row"><td colspan="{{ 4 if show_comparative else 3 }}" class="statement-main-cell">{{ row.label }}</td></tr>
+                                                {% elif row.type == 'subsection' %}
+                                                <tr class="table-group-row statement-sub-row"><td colspan="{{ 4 if show_comparative else 3 }}" class="statement-sub-cell">{{ row.label }}</td></tr>
+                                                {% else %}
+                                                <tr class="{% if row.type == 'total' %}table-total-row {% if row.label.startswith('إجمالي ' ) %}statement-subtotal-row{% else %}statement-total-row{% endif %}{% else %}statement-detail-row{% endif %}">
+                                                    <td>{{ row.label }}</td>
+                                                    <td>{{ row.note_ref or '-' }}</td>
+                                                    <td>{{ row.closing_amount or '-' }}</td>
+                                                    {% if show_comparative %}<td>{{ row.opening_amount or '-' }}</td>{% endif %}
+                                                </tr>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="section-slab shadow-softpanel">
+                                <h2>ملاحظات البناء</h2>
+                                <ul>
+                                    {% for note in workspace.income_statement.notes %}<li>{{ note }}</li>{% endfor %}
+                                </ul>
+                            </div>
+                            {% if workspace.mpm_disclosure.available %}
+                            <div class="table-card preview-table-card shadow-softpanel">
+                                <div class="table-header"><div><h2>{{ workspace.mpm_disclosure.title }}</h2><p class="muted">{{ workspace.mpm_disclosure.definition }}</p></div><div class="badge">IFRS 18</div></div>
+                                <div class="table-wrapper"><table class="data-table"><thead><tr><th>البيان</th><th>القيمة</th></tr></thead><tbody>{% for row in workspace.mpm_disclosure.rows %}<tr class="{% if row.emphasis == 'main' %}table-total-row statement-total-row{% endif %}"><td>{{ row.label }}</td><td>{{ row.amount or '-' }}</td></tr>{% endfor %}</tbody></table></div>
+                                <div class="section-slab section-slab-muted m-3"><ul class="mb-0">{% for note in workspace.mpm_disclosure.notes %}<li>{{ note }}</li>{% endfor %}</ul></div>
+                            </div>
+                            {% endif %}

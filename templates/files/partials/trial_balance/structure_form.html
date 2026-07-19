@@ -1,0 +1,24 @@
+<form method="post" action="/files/{{ file.id }}/trial-balance/structure" class="form-section shadow-softpanel">
+    <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+    <input type="hidden" name="section" value="trial-balance" />
+    <input type="hidden" name="initial_tab" value="{{ initial_tab }}" />
+    <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+    <div class="form-grid two-col-grid">
+        <label>
+            <span class="field-label">الورقة المعتمدة</span>
+            <select name="selected_sheet_name" class="form-select preview-select" data-sheet-selector>
+                {% for sheet in tb_preview.sheet_names %}
+                <option value="{{ sheet }}" {% if sheet == tb_preview.selected_sheet_name %}selected{% endif %}>{{ sheet }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            <span class="field-label">رقم صف العناوين</span>
+            <input type="number" min="1" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" data-header-row-input />
+        </label>
+    </div>
+    <div class="submit-row mt-4">
+        <button class="button button-secondary" type="submit" name="submit_action" value="refresh_sheet" data-refresh-button>تحديث النتائج حسب الورقة المختارة</button>
+        <button class="button button-primary" type="submit" name="submit_action" value="apply_structure">اعتماد الورقة والهيدر</button>
+    </div>
+</form>

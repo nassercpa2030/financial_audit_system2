@@ -1,0 +1,134 @@
+{% set notes_list = workspace.notes_payload.financial_position if active_subpage == 'financial-position-notes' else workspace.notes_payload.income_statement %}
+{% set linkage_map = workspace.statement_linkage.financial_position_map if active_subpage == 'financial-position-notes' else workspace.statement_linkage.income_statement_map %}
+{% if active_subpage == 'financial-position-notes' %}
+<div class="section-slab shadow-softpanel">
+    <span class="badge">الإيضاحات التمهيدية</span>
+    <h2 class="mt-2">إيضاحات عامة تأسيسية للقوائم المالية</h2>
+    <p class="muted">هذه الإيضاحات النصية تستند إلى بيانات الملف والعميل وتُستخدم كأساس لعرض القوائم المالية بصورة أكثر اكتمالًا.</p>
+</div>
+{% for note in workspace.general_disclosures.notes %}
+<div class="table-card preview-table-card shadow-softpanel">
+    <div class="table-header">
+        <div><h2>({{ note.note_number }}) {{ note.title }}</h2></div>
+        <div class="badge">إيضاح تمهيدي</div>
+    </div>
+    <div class="section-slab section-slab-muted m-3">
+        <ul>
+            {% for section in note.sections %}
+            <li><strong>{{ section.heading }}:</strong> {{ section.text }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="section-slab shadow-softpanel">
+    <span class="badge">{% if active_subpage == 'financial-position-notes' %}إيضاحات المركز المالي{% else %}إيضاحات قائمة الدخل{% endif %}</span>
+    <h2 class="mt-2">الإيضاح = عنوان مستوى ثالث → عناوين فرعية داخلية → تفاصيل → مجاميع</h2>
+    <p class="muted">كل إيضاح يُبنى من بند المستوى الثالث، وقد يحتوي عناوين فرعية داخلية لتجميع حسابات المستوى الرابع، ثم يُحسب إجمالي كل مجموعة وإجمالي الإيضاح.</p>
+</div>
+{% for note in notes_list %}
+<div class="table-card preview-table-card shadow-softpanel">
+    {% set link_info = linkage_map.get(note.key, {}) %}
+    <div class="table-header">
+        <div>
+            <h2>({{ note.display_note_number or note.note_number }}) {{ note.title }}</h2>
+            <p class="muted">{{ note.description or 'إيضاح تجميعي مرتبط بالتبويب المعياري.' }}</p>
+        </div>
+        <div class="d-flex flex-column align-items-end gap-1">
+            <div class="badge">الإجمالي: {{ note.closing_total or '-' }}</div>
+            {% if link_info %}
+            <div class="badge {% if link_info.status == 'matched' %}bg-green-lt{% elif link_info.status == 'empty' %}bg-secondary-lt{% else %}bg-yellow-lt{% endif %}">
+                {% if link_info.status == 'matched' %}ربط مطابق{% elif link_info.status == 'missing_statement_link' %}ربط ناقص{% elif link_info.status == 'mismatch' %}ربط يحتاج مراجعة{% else %}لا توجد بيانات{% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% if note.has_rows %}
+        {% for group in note.groups if group.has_rows %}
+        <div class="section-slab section-slab-muted m-3">
+            <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+                <h3 class="m-0">{{ group.title }}</h3>
+                <span class="badge bg-blue-lt">إجمالي العنوان: {{ group.closing_total or '-' }}</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table compact-table">
+                    <thead><tr><th>الحساب</th><th>{{ workspace.notes_payload.fiscal_year_label or file.fiscal_year_label }}</th>{% if show_comparative %}<th>{{ workspace.notes_payload.comparative_label or 'مقارن' }}</th>{% endif %}</tr></thead>
+                    <tbody>
+                        {% for line in group.detail_lines %}
+                        <tr><td>{{ line.account_display }}</td><td>{{ line.closing_amount or '-' }}</td>{% if show_comparative %}<td>{{ line.opening_amount or '-' }}</td>{% endif %}</tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endfor %}
+        <div class="section-slab section-slab-muted m-3">
+            <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                <strong class="statement-total-note">إجمالي الإيضاح</strong>
+                <span class="badge bg-blue-lt">{{ note.closing_total or '-' }}</span>
+            </div>
+            {% if link_info %}
+            <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+                <div class="detail-box"><span>حسابات المصدر</span><strong>{{ note.source_row_count or 0 }}</strong></div>
+                <div class="detail-box"><span>أسطر القائمة المرتبطة</span><strong>{{ link_info.linked_line_count or 0 }}</strong></div>
+                <div class="detail-box"><span>إجمالي بالقائمة</span><strong>{{ link_info.statement_total or '-' }}</strong></div>
+                <div class="detail-box"><span>فرق الربط</span><strong>{{ link_info.difference or '-' }}</strong></div>
+            </div>
+            {% endif %}
+        </div>
+    {% else %}
+    <div class="section-slab section-slab-muted m-3"><p class="muted m-0">لا توجد حسابات مبوبة لهذا الإيضاح حتى الآن.</p></div>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% if active_subpage == 'financial-position-notes' %}
+<div class="section-slab shadow-softpanel">
+    <span class="badge">إيضاحات إضافية</span>
+    <h2 class="mt-2">إيضاحات جوهرية مرتبطة بالمركز المالي والفترة</h2>
+    <p class="muted">تُبنى هذه الإيضاحات من الحسابات المبوبة وبيانات الملف وتوفر حدًا أدنى عمليًا من الإفصاح المكمل.</p>
+</div>
+{% for note in workspace.supplementary_disclosures.notes if note.available %}
+<div class="table-card preview-table-card shadow-softpanel">
+    <div class="table-header">
+        <div><h2>({{ note.note_number }}) {{ note.title }}</h2></div>
+        <div class="badge">إيضاح إضافي</div>
+    </div>
+    {% if note.rows is defined %}
+    <div class="table-wrapper m-3">
+        <table class="data-table compact-table">
+            <thead>
+                {% if note.key == 'related-parties' %}
+                <tr><th>الحساب</th><th>الطبيعة</th><th>نوع العلاقة</th><th>أول الفترة</th><th>الحركة</th><th>آخر الفترة</th></tr>
+                {% else %}
+                <tr><th>البند</th><th>القيمة</th></tr>
+                {% endif %}
+            </thead>
+            <tbody>
+                {% for row in note.rows %}
+                {% if note.key == 'related-parties' %}
+                <tr><td>{{ row.account_display }}</td><td>{{ row.nature or '-' }}</td><td>{{ row.relationship_type or '-' }}</td><td>{{ row.opening_amount or '-' }}</td><td>{{ row.movement_amount or '-' }}</td><td>{{ row.closing_amount or '-' }}</td></tr>
+                {% else %}
+                <tr><td>{{ row.label }}</td><td>{{ row.amount or '-' }}</td></tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% elif note.sections is defined %}
+    <div class="section-slab section-slab-muted m-3">
+        <ul>
+            {% for section in note.sections %}
+            <li><strong>{{ section.heading }}:</strong> {{ section.text }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    {% if note.notes %}
+    <div class="section-slab section-slab-muted m-3"><ul>{% for tip in note.notes %}<li>{{ tip }}</li>{% endfor %}</ul></div>
+    {% endif %}
+</div>
+{% endfor %}
+{% endif %}

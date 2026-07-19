@@ -1,0 +1,32 @@
+<div class="bulk-toolbar-card bulk-toolbar-card-info mb-3">
+    <div class="bulk-toolbar-header">
+        <strong>تطبيق جماعي على المحدد</strong>
+        <span class="muted">حدد الصفوف أولًا ثم اختر ما تريد تطبيقه دفعة واحدة.</span>
+    </div>
+    <div class="bulk-toolbar-grid bulk-toolbar-grid-accounts">
+        <div>
+            <label class="form-label">القائمة</label>
+            <select class="form-select w-full js-bulk-statement-tab" data-bulk-scope="accounts">
+                <option value="">بدون تغيير</option>
+                {% for option in standard_model.account_statement_options %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="form-label">الرئيسي</label>
+            <select class="form-select w-full js-bulk-main-tab" data-bulk-scope="accounts"><option value="">بدون تغيير</option></select>
+        </div>
+        <div>
+            <label class="form-label">المستوى الثاني</label>
+            <select class="form-select w-full js-bulk-sub-tab" data-bulk-scope="accounts"><option value="">بدون تغيير</option></select>
+        </div>
+        <div>
+            <label class="form-label">المستوى الثالث</label>
+            <select class="form-select w-full js-bulk-detail-tab" data-bulk-scope="accounts"><option value="">بدون تغيير</option></select>
+        </div>
+        <div class="bulk-toolbar-action">
+            <button type="button" class="btn btn-outline-primary w-full js-apply-bulk-tabs" data-bulk-scope="accounts">تطبيق على المحدد</button>
+        </div>
+    </div>
+</div>

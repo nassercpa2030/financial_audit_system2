@@ -1,0 +1,6 @@
+{% set adjustments = working_adjustments_context or {} %}
+{% set auto_entries = adjustments.auto_difference_entries or [] %}
+{% include "files/screens/adjustments/parts/header_and_phase.html" %}
+{% include "files/screens/adjustments/parts/manual_entries.html" %}
+{% include "files/screens/adjustments/parts/auto_entries.html" %}
+{% include "files/screens/adjustments/parts/ledger.html" %}

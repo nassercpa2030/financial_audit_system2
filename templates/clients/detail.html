@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ client.name_ar }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="page app-shell">
+<header class="navbar navbar-expand-md navbar-light d-print-none app-navbar shadow-sm">
+  <div class="container-xl">
+    <div class="navbar-brand pe-0"><div><div class="app-brand-title">صفحة العميل</div><div class="app-brand-subtitle">سجل تاريخي لكل الملفات الخاصة بالعميل</div></div></div>
+    <div class="navbar-nav flex-row order-md-last gap-2">
+      <a class="btn btn-outline-primary" href="/">الرئيسية</a>
+      <a class="btn btn-outline-primary" href="/clients/">العملاء</a>
+      <a class="btn btn-primary" href="/files/new{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">إنشاء ملف جديد</a>
+    </div>
+  </div>
+</header>
+<div class="page-wrapper"><div class="container-xl py-4">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card app-card"><div class="card-body">
+        <div class="text-secondary mb-1">بيانات العميل</div>
+        <h1 class="page-title mb-3">{{ client.name_ar }}</h1>
+        <div class="detail-grid compact-meta-grid">
+          <div class="detail-box"><span>الرقم الموحد</span><strong>{{ client.unified_number }}</strong></div>
+          <div class="detail-box"><span>رقم الهاتف</span><strong>{{ client.phone or '—' }}</strong></div>
+          <div class="detail-box"><span>مجموعة المراجعة</span><strong>{{ client.audit_team.name_ar if client.audit_team else '—' }}</strong></div>
+          <div class="detail-box"><span>عدد الملفات</span><strong>{{ files|length }}</strong></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card app-card">
+        <div class="card-header"><h3 class="card-title m-0">الملفات التاريخية</h3></div>
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table table-nowrap app-table">
+            <thead><tr><th>رقم الملف</th><th>السنة المالية</th><th>نهاية الفترة</th><th>الحالة</th><th>الفريق</th><th>فتح</th></tr></thead>
+            <tbody>
+              {% for file in files %}
+              <tr>
+                <td>#{{ file.id }}</td>
+                <td>{{ file.fiscal_year_label }}</td>
+                <td>{{ file.period_end }}</td>
+                <td><span class="badge bg-blue-lt text-blue">{{ workflow.get_status_label(file) }}</span></td>
+                <td>{{ file.owner_team.name_ar if file.owner_team else '—' }}</td>
+                <td><a class="btn btn-sm btn-primary" href="/files/{{ file.id }}{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">فتح</a></td>
+              </tr>
+              {% else %}
+              <tr><td colspan="6" class="text-center text-secondary py-4">لا توجد ملفات لهذا العميل بعد.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+</body>
+</html>

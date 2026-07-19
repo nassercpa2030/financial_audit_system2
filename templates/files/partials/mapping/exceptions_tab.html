@@ -1,0 +1,18 @@
+<div class="tab-panel {% if standardized_tab != 'exceptions' %}hidden{% endif %}" data-tab-panel="standardized" data-tab-name="exceptions">
+    {% include 'files/partials/mapping/exceptions_parts/_header.html' %}
+    <form method="post" action="/files/{{ file.id }}/trial-balance/account-tabs" class="space-y-3">
+        <input type="hidden" name="section" value="mapping" />
+        <input type="hidden" name="sheet_name" value="{{ file.trial_balance_selected_sheet or '' }}" />
+        <input type="hidden" name="header_row_number" value="{{ (file.trial_balance_header_row_index + 1) if file.trial_balance_header_row_index is not none else '' }}" />
+        <input type="hidden" name="initial_tab" value="{{ initial_tab }}" />
+        <input type="hidden" name="standardized_tab" value="exceptions" />
+        <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+        {% include 'files/partials/mapping/exceptions_parts/_bulk_toolbar.html' %}
+        {% include 'files/partials/mapping/exceptions_parts/_table.html' %}
+        {% if standard_model.unclassified_rows %}
+        <div class="flex justify-end">
+            <button type="submit" class="btn btn-primary">حفظ تبويبات الاستثناءات</button>
+        </div>
+        {% endif %}
+    </form>
+</div>

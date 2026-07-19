@@ -1,0 +1,32 @@
+<div class="overview-stack">
+    <div class="section-slab shadow-softpanel">
+        <span class="badge">نظرة عامة</span>
+        <h1 class="page-title mt-2">{{ file.client_name }}</h1>
+        <p class="muted">هذه الشاشة تعرض ملخصًا سريعًا لحالة الملف الحالية بدون تحميل الشاشات الأخرى أو بياناتها.</p>
+    </div>
+
+    <div class="detail-grid compact-meta-grid inline-chip-grid">
+        <div class="detail-box"><span>الحالة</span><strong>{{ status_label }}</strong></div>
+        <div class="detail-box"><span>السنة المالية</span><strong>{{ file.fiscal_year_label }}</strong></div>
+        <div class="detail-box"><span>لغة النظام</span><strong>{{ display_labels.system_language }}</strong></div>
+        <div class="detail-box"><span>لغة التقرير</span><strong>{{ display_labels.report_language }}</strong></div>
+        <div class="detail-box"><span>الدولة</span><strong>{{ display_labels.country }}</strong></div>
+        <div class="detail-box"><span>الإطار المحاسبي</span><strong>{{ display_labels.framework }}</strong></div>
+        <div class="detail-box"><span>الملف الضريبي</span><strong>{{ display_labels.tax_profile }}</strong></div>
+        <div class="detail-box"><span>طريقة الأرباح المبقاة</span><strong>{{ display_labels.retained_earnings_method }}</strong></div>
+        <div class="detail-box"><span>أرشفة الميزان</span><strong>{{ archive_summary.archive_status_label }}</strong></div>
+        <div class="detail-box"><span>إصدارات الميزان الحالية</span><strong>{{ archive_summary.total_versions_count }}</strong></div>
+        <div class="detail-box"><span>النسخ المحتفظ بها بعد الأرشفة</span><strong>{{ archive_summary.retained_versions_count }}</strong></div>
+        <div class="detail-box"><span>سنة المقارنة في العرض</span><strong>{% if file.show_comparative_columns %}مفعلة{% else %}مخفية{% endif %}</strong></div>
+    </div>
+
+    <div class="section-slab shadow-softpanel">
+        <h2>المسار الحالي</h2>
+        <p class="muted">رفع ميزان المراجعة ← التحليل الأولي ← النموذج المعياري ← القوائم الأولية ← المراجعة والتدقيق.</p>
+        <div class="pill-row">
+            <a class="button button-primary" href="/files/{{ file.id }}/trial-balance/upload">فتح صفحة رفع ميزان المراجعة</a>
+            <a class="button button-secondary" href="/files/{{ file.id }}/initial-analysis/rows">فتح التحليل الأولي</a>
+            <a class="button button-secondary" href="/files/{{ file.id }}/mapping/accounts">فتح التبويب والنموذج المعياري</a>
+        </div>
+    </div>
+</div>

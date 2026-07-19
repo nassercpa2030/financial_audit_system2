@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+postgresql-installer.exe

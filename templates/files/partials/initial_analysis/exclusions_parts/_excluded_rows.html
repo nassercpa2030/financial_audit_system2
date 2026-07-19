@@ -1,0 +1,54 @@
+<div class="section-slab shadow-softpanel mt-4">
+    <h2>الصفوف المستبعدة</h2>
+    <p class="muted">يمكن للمراجع إعادة أكثر من صف مستبعد دفعة واحدة إلى النموذج المعياري.</p>
+    <form id="bulk-include-form" method="post" action="/files/{{ file.id }}/trial-balance/row-decisions-bulk" class="pill-row mt-3">
+        <input type="hidden" name="section" value="initial-analysis" />
+        <input type="hidden" name="initial_tab" value="exclusions" />
+        <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+        <input type="hidden" name="sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+        <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+        <input type="hidden" name="decision" value="include" />
+        <input type="hidden" name="scroll_to" value="excluded-rows-table" />
+        <button class="button button-primary" type="submit">إعادة الصفوف المحددة</button>
+    </form>
+</div>
+<div class="overflow-x-auto rounded-[18px] border border-slate-200 bg-white shadow-softpanel">
+    <table class="min-w-full text-right text-xs">
+        <thead class="bg-slate-50 text-slate-600">
+            <tr>
+                <th class="px-3 py-2.5">تحديد</th>
+                <th class="px-3 py-2.5">الحساب</th>
+                <th class="px-3 py-2.5">رقم الحساب</th>
+                <th class="px-3 py-2.5">اسم الحساب</th>
+                <th class="px-3 py-2.5">سبب الاستبعاد</th>
+                <th class="px-3 py-2.5">إجراء</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100" id="excluded-rows-table">
+            {% for row in standard_model.excluded_rows %}
+            <tr id="row-{{ row.row_uid }}">
+                <td class="px-3 py-2.5"><input type="checkbox" name="selected_row_uids" value="{{ row.row_uid }}" form="bulk-include-form" class="bulk-row-checkbox" /></td>
+                <td class="px-3 py-2.5">{{ row.account_display or '-' }}</td>
+                <td class="px-3 py-2.5">{{ row.account_code or '-' }}</td>
+                <td class="px-3 py-2.5">{{ row.account_name or '-' }}</td>
+                <td class="px-3 py-2.5">{{ row.reason }}</td>
+                <td class="px-3 py-2.5">
+                    <form method="post" action="/files/{{ file.id }}/trial-balance/row-decision">
+                        <input type="hidden" name="section" value="initial-analysis" />
+                        <input type="hidden" name="initial_tab" value="exclusions" />
+                        <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+                        <input type="hidden" name="sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+                        <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+                        <input type="hidden" name="row_uid" value="{{ row.row_uid }}" />
+                        <input type="hidden" name="decision" value="include" />
+                        <input type="hidden" name="scroll_to" value="row-{{ row.row_uid }}" />
+                        <button class="button button-primary" type="submit">إعادة إلى النموذج</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td class="px-3 py-5 text-center text-slate-500" colspan="6">لا توجد صفوف مستبعدة حاليًا.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

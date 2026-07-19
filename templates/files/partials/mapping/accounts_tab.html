@@ -1,0 +1,6 @@
+<div class="tab-panel {% if standardized_tab != 'accounts' %}hidden{% endif %}" data-tab-panel="standardized" data-tab-name="accounts">
+    {% include 'files/partials/mapping/accounts_parts/_form_header.html' %}
+    <input id="standardized_excel_file_input" class="hidden" type="file" name="standardized_excel_file" accept=".xlsx" form="standardized-excel-import-form" data-import-form-id="standardized-excel-import-form" />
+    {% include 'files/partials/mapping/accounts_parts/_table.html' %}
+    {% include 'files/partials/mapping/accounts_parts/_import_form.html' %}
+</div>

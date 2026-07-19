@@ -1,0 +1,3 @@
+from app.services.file_service_classification_metadata import FileServiceClassificationMetadataMixin
+
+__all__ = ["FileServiceClassificationMetadataMixin"]

@@ -1,0 +1,1 @@
+نستكمل من Session 076: تم تفكيك financial_position و income builders وتقسيم style.css إلى imports، مع بقاء مسارات التوافق القديمة. المتبقي: مزيد من builders/templates/UI وربط الميزان بالإيضاحات والقوائم.

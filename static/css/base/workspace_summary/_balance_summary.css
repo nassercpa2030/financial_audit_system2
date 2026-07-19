@@ -1,0 +1,67 @@
+/* Balance summary strip & chips */
+
+.compact-balance-summary {
+  padding: 1rem 1.15rem;
+}
+
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.summary-chip {
+  border: 1px solid #d9e3f0;
+  border-radius: 16px;
+  background: #f8fbff;
+  padding: 0.85rem 1rem;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.summary-chip span {
+  font-size: 0.78rem;
+  color: var(--app-muted);
+  margin-bottom: 0.25rem;
+}
+
+.summary-chip strong {
+  font-size: 1rem;
+  color: var(--app-text);
+}
+
+.summary-chip small {
+  margin-top: 0.2rem;
+  color: var(--app-muted);
+  font-size: 0.78rem;
+}
+
+.summary-chip.is-balanced {
+  background: #f0fbf5;
+  border-color: #b6e2c6;
+}
+
+.summary-chip.is-alert {
+  background: #fff7ed;
+  border-color: #f3c38b;
+}
+
+.summary-chip.is-neutral {
+  background: #f8fafc;
+}
+
+.row-has-suggestion {
+  background: #f6fbff;
+}
+
+.row-has-suggestion td {
+  border-top-color: #d5e9f8 !important;
+}
+
+@media (max-width: 992px) {
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+}

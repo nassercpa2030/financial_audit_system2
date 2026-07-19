@@ -1,0 +1,47 @@
+/* Access control shell & permissions grid */
+
+.access-shell {
+  grid-template-columns: minmax(300px, 32%) minmax(0, 68%);
+}
+
+.permissions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.permission-group-card {
+  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.permission-group-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.permission-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.permission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: #f8fbff;
+  border: 1px solid #e4ebf5;
+  border-radius: 12px;
+  padding: 0.6rem 0.7rem;
+}
+
+.permission-item input {
+  margin-top: 0.2rem;
+}
+
+.tab-button {
+  text-decoration: none;
+}

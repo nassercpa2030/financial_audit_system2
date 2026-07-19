@@ -1,0 +1,21 @@
+<div class="overview-stack">
+    <div class="section-slab shadow-softpanel">
+        {% include "files/partials/overview/header_block.html" %}
+    </div>
+
+    {% include "files/partials/overview/meta_grid.html" %}
+
+    {% if active_subpage == 'partners' %}
+    {% include "files/partials/overview/partners_panel.html" %}
+    {% elif active_subpage == 'assets' %}
+    {% include "files/partials/overview/assets_panel.html" %}
+    {% elif active_subpage == 'profile' %}
+    {% include "files/partials/overview/profile/reporting_profile_form.html" %}
+    {% include "files/partials/overview/profile/external_sync_form.html" %}
+    {% endif %}
+
+    {% set archive_redirect_path = '/files/' ~ file.id ~ '/overview' %}
+    {% include "files/partials/overview/archive/retention_policy.html" %}
+    {% include "files/partials/overview/archive/archive_files.html" %}
+    {% include "files/partials/overview/current_path_panel.html" %}
+</div>

@@ -1,0 +1,48 @@
+    <div class="section-slab shadow-softpanel">
+        <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-3">
+            <div>
+                <h2 class="page-title mb-1">دفتر قيود العمل</h2>
+                <p class="muted mb-0">كل قيد معتمد يؤثر على {{ 'الافتتاحي أو الحركات ثم' }} يعاد احتساب الرصيد النهائي المعدل.</p>
+            </div>
+            <div class="badge bg-blue-lt text-blue">عدد القيود: {{ adjustments.entries|length }}</div>
+        </div>
+        <div class="overflow-x-auto rounded-[18px] border border-slate-200 bg-white shadow-softpanel">
+            <table class="min-w-full text-right text-xs">
+                <thead class="bg-slate-50 text-slate-600">
+                    <tr>
+                        <th class="px-3 py-2.5">رقم القيد</th>
+                        <th class="px-3 py-2.5">النوع</th>
+                        <th class="px-3 py-2.5">طبقة الأثر</th>
+                        <th class="px-3 py-2.5">الحالة</th>
+                        <th class="px-3 py-2.5">التاريخ</th>
+                        <th class="px-3 py-2.5">البيان</th>
+                        <th class="px-3 py-2.5">عدد السطور</th>
+                        <th class="px-3 py-2.5">المخرجات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for entry in adjustments.entries %}
+                    <tr>
+                        <td class="px-3 py-2.5 font-semibold">{{ entry.entry_id }}</td>
+                        <td class="px-3 py-2.5">{{ entry.title }}</td>
+                        <td class="px-3 py-2.5">{{ entry.balance_layer_label or ('افتتاحي' if entry.balance_layer == 'opening' else 'حركات') }}</td>
+                        <td class="px-3 py-2.5">{{ 'معتمد' if entry.status == 'approved' else 'مسودة' }}</td>
+                        <td class="px-3 py-2.5">{{ entry.entry_date }}</td>
+                        <td class="px-3 py-2.5">{{ entry.description }}</td>
+                        <td class="px-3 py-2.5">{{ entry.lines|length }}</td>
+                        <td class="px-3 py-2.5">
+                            {% if entry.pdf_relative_path %}
+                            <a class="button button-secondary button-sm" href="/files/{{ file.id }}/adjustments/{{ entry.entry_id }}/download/pdf">PDF</a>
+                            {% endif %}
+                            {% if entry.xlsx_relative_path %}
+                            <a class="button button-secondary button-sm" href="/files/{{ file.id }}/adjustments/{{ entry.entry_id }}/download/xlsx">Excel</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td class="px-3 py-5 text-center text-slate-500" colspan="8">لا توجد قيود عمل مسجلة بعد.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>

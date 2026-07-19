@@ -1,0 +1,67 @@
+<div class="section-slab shadow-softpanel">
+    <h2>جاهزية الربط الخارجي وإدارة المشروع</h2>
+    <form method="post" action="/files/{{ file.id }}/settings/reporting-profile" class="form-grid two-col-grid mt-3">
+        <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+        <input type="hidden" name="redirect_to" value="/files/{{ file.id }}/profile" />
+        <input type="hidden" name="country_code" value="{{ file.country_code or 'SA' }}" />
+        <input type="hidden" name="reporting_framework" value="{{ file.reporting_framework or 'SOCPA_IFRS' }}" />
+        <input type="hidden" name="tax_profile" value="{{ file.tax_profile or 'zakat' }}" />
+        <input type="hidden" name="retained_earnings_method" value="{{ file.retained_earnings_method or 'after_zakat_direct' }}" />
+        <input type="hidden" name="report_language" value="{{ file.report_language or 'ar' }}" />
+        <input type="hidden" name="system_language" value="{{ file.system_language or 'ar' }}" />
+        <input type="hidden" name="zakat_period_mode" value="{{ file.zakat_period_mode or 'normal' }}" />
+        <input type="hidden" name="zakat_period_start_override" value="{{ display_labels.zakat_period_start_override }}" />
+        <div>
+            <label class="field-label">النظام الخارجي</label>
+            <select name="external_system" class="field-input">
+                {% for code, label in external_system_options %}
+                <option value="{{ code }}" {% if (file.external_system or '') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">نوع المرجع الخارجي</label>
+            <select name="external_reference_type" class="field-input">
+                {% for code, label in external_reference_type_options %}
+                <option value="{{ code }}" {% if (file.external_reference_type or '') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">رقم المرجع الخارجي</label>
+            <input class="field-input" type="text" name="external_reference_id" value="{{ file.external_reference_id or '' }}" placeholder="مثل: أمر بيع أو مشروع" />
+        </div>
+        <div>
+            <label class="field-label">نوع الخدمة المرتبط</label>
+            <select name="external_service_type" class="field-input">
+                {% for code, label in external_service_type_options %}
+                <option value="{{ code }}" {% if (file.external_service_type or 'external_audit') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">حالة المزامنة</label>
+            <select name="external_sync_status" class="field-input">
+                {% for code, label in external_sync_status_options %}
+                <option value="{{ code }}" {% if (file.external_sync_status or 'draft') == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="field-label">نسبة الإنجاز المبدئية</label>
+            <input class="field-input" type="number" min="0" max="100" step="1" name="progress_percent" value="{{ display_labels.progress_percent }}" />
+        </div>
+        <div class="submit-row" style="grid-column: 1 / -1;">
+            <button class="button button-primary" type="submit">حفظ إعدادات الربط الخارجي</button>
+        </div>
+    </form>
+    <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+        <div class="detail-box"><span>النظام الخارجي الحالي</span><strong>{{ display_labels.external_system }}</strong></div>
+        <div class="detail-box"><span>نوع المرجع</span><strong>{{ display_labels.external_reference_type }}</strong></div>
+        <div class="detail-box"><span>نوع الخدمة</span><strong>{{ display_labels.external_service_type }}</strong></div>
+        <div class="detail-box"><span>حالة المزامنة</span><strong>{{ display_labels.external_sync_status }}</strong></div>
+        <div class="detail-box"><span>نسبة الإنجاز</span><strong>{{ display_labels.progress_percent }}%</strong></div>
+        <div class="detail-box"><span>آخر مزامنة</span><strong>{{ display_labels.external_last_sync_at }}</strong></div>
+    </div>
+    <p class="muted mt-3 mb-0">هذه الحقول تأسيسية لتجهيز الربط المستقبلي مع Odoo أو أي نظام إداري/مالي، خصوصًا في إدارة المشاريع وأوامر البيع والأرشفة.</p>
+</div>

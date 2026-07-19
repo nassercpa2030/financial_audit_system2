@@ -1,0 +1,136 @@
+from __future__ import annotations
+
+FILE_NAV_ITEMS = [
+    {
+        "key": "file",
+        "label": "الملف",
+        "icon": "ti ti-file-text",
+        "children": [
+            {"key": "overview", "label": "نظرة عامة", "section": "overview"},
+            {"key": "profile", "label": "بيانات الملف", "section": "overview"},
+            {"key": "partners", "label": "الشركاء", "section": "overview"},
+            {"key": "assets", "label": "الأصول", "section": "overview"},
+            {"key": "archive", "label": "الأرشيف", "section": "overview"},
+        ],
+    },
+    {
+        "key": "trial-balance",
+        "label": "ميزان المراجعة",
+        "icon": "ti ti-table-import",
+        "children": [
+            {"key": "upload", "label": "رفع الملف", "section": "trial-balance"},
+            {"key": "structure", "label": "اعتماد البنية", "section": "trial-balance"},
+            {"key": "columns", "label": "معاينة الأعمدة", "section": "initial-analysis", "initial_tab": "columns"},
+        ],
+    },
+    {
+        "key": "initial-analysis",
+        "label": "التحليل الأولي",
+        "icon": "ti ti-filter-cog",
+        "children": [
+            {"key": "rows", "label": "مراجعة الصفوف", "section": "initial-analysis", "initial_tab": "columns"},
+            {"key": "exclusions", "label": "استبعاد الصفوف", "section": "initial-analysis", "initial_tab": "exclusions"},
+        ],
+    },
+    {
+        "key": "mapping",
+        "label": "التبويب والنموذج المعياري",
+        "icon": "ti ti-hierarchy-3",
+        "children": [
+            {"key": "accounts", "label": "الحسابات المعيارية", "section": "mapping", "standardized_tab": "accounts"},
+            {"key": "exceptions", "label": "استثناءات التبويب", "section": "mapping", "standardized_tab": "exceptions"},
+            {"key": "results", "label": "نتائج التبويب", "section": "mapping", "standardized_tab": "results"},
+            {"key": "pivot", "label": "مراجعة تجميعية", "section": "mapping", "standardized_tab": "pivot"},
+        ],
+    },
+    {
+        "key": "working-adjustments",
+        "label": "قيود العمل والتسويات",
+        "icon": "ti ti-writing-sign",
+        "children": [
+            {"key": "working-adjustments", "label": "قيود العمل", "section": "adjustments"},
+        ],
+    },
+    {
+        "key": "preliminary-statements",
+        "label": "القوائم الأولية",
+        "icon": "ti ti-report-money",
+        "children": [
+            {"key": "balance-sheet", "label": "قائمة المركز المالي", "section": "statements"},
+            {"key": "income-statement", "label": "قائمة الربح أو الخسارة", "section": "statements"},
+            {"key": "cash-flow", "label": "قائمة التدفقات النقدية", "section": "statements"},
+            {"key": "equity-statement", "label": "قائمة التغيرات في حقوق الملكية", "section": "statements"},
+            {"key": "financial-position-notes", "label": "إيضاحات المركز المالي", "section": "statements"},
+            {"key": "income-statement-notes", "label": "إيضاحات قائمة الدخل", "section": "statements"},
+            {"key": "fixed-assets-note", "label": "إيضاح الأصول الثابتة", "section": "statements"},
+            {"key": "zakat-note", "label": "إيضاح الزكاة", "section": "statements"},
+            {"key": "profit-tab", "label": "تبويب الربح", "section": "statements"},
+            {"key": "adjusted-profit", "label": "تبويب الربح المعدل", "section": "statements"},
+        ],
+    },
+    {
+        "key": "review",
+        "label": "المراجعة والتدقيق",
+        "icon": "ti ti-checklist",
+        "children": [
+            {"key": "materiality", "label": "الأهمية النسبية", "section": "review"},
+            {"key": "examination-scope", "label": "نطاق الفحص", "section": "review"},
+        ],
+    },
+    {
+        "key": "outputs",
+        "label": "المخرجات والمتابعة",
+        "icon": "ti ti-report-analytics",
+        "children": [
+            {"key": "reports", "label": "التقارير والشيتات", "section": "outputs"},
+            {"key": "attachments", "label": "المرفقات", "section": "outputs"},
+            {"key": "history", "label": "السجل والأحداث", "section": "notes"},
+        ],
+    },
+]
+
+SUBPAGE_ROUTE_MAP = {
+    "overview": "/files/{file_id}/overview",
+    "profile": "/files/{file_id}/profile",
+    "archive": "/files/{file_id}/archive",
+    "partners": "/files/{file_id}/partners",
+    "assets": "/files/{file_id}/assets",
+    "upload": "/files/{file_id}/trial-balance/upload",
+    "structure": "/files/{file_id}/trial-balance/structure",
+    "columns": "/files/{file_id}/trial-balance/columns",
+    "rows": "/files/{file_id}/initial-analysis/rows",
+    "exclusions": "/files/{file_id}/initial-analysis/exclusions",
+    "accounts": "/files/{file_id}/mapping/accounts",
+    "exceptions": "/files/{file_id}/mapping/exceptions",
+    "results": "/files/{file_id}/mapping/results",
+    "pivot": "/files/{file_id}/mapping/pivot",
+    "working-adjustments": "/files/{file_id}/adjustments/working-adjustments",
+    "profit-tab": "/files/{file_id}/statements/profit",
+    "adjusted-profit": "/files/{file_id}/statements/adjusted-profit",
+    "balance-sheet": "/files/{file_id}/statements/balance-sheet",
+    "income-statement": "/files/{file_id}/statements/income-statement",
+    "equity-statement": "/files/{file_id}/statements/equity",
+    "cash-flow": "/files/{file_id}/statements/cash-flow",
+    "financial-position-notes": "/files/{file_id}/notes/financial-position",
+    "income-statement-notes": "/files/{file_id}/notes/income-statement",
+    "fixed-assets-note": "/files/{file_id}/notes/fixed-assets",
+    "zakat-note": "/files/{file_id}/notes/zakat",
+    "materiality": "/files/{file_id}/review/materiality",
+    "examination-scope": "/files/{file_id}/review/examination-scope",
+    "report-settings": "/files/{file_id}/report-settings",
+    "reports": "/files/{file_id}/reports",
+    "attachments": "/files/{file_id}/attachments",
+    "history": "/files/{file_id}/history",
+}
+
+SECTION_FALLBACK_SUBPAGE = {
+    "overview": "overview",
+    "trial-balance": "upload",
+    "initial-analysis": "rows",
+    "mapping": "accounts",
+    "adjustments": "working-adjustments",
+    "review": "materiality",
+    "statements": "balance-sheet",
+    "outputs": "reports",
+    "notes": "history",
+}

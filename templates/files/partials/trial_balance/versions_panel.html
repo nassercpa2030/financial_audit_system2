@@ -1,0 +1,50 @@
+<div class="section-slab shadow-softpanel">
+    <h2>سجل إصدارات ميزان المراجعة</h2>
+    <p class="muted">كل رفع جديد يُحفظ كنسخة مستقلة داخل نفس الملف. ويمكنك الرجوع لأي نسخة سابقة واعتمادها كنسخة حالية.</p>
+    {% if trial_balance_carry_forward_summary %}
+    <div class="alert alert-success mb-3">{{ trial_balance_carry_forward_summary }}</div>
+    {% endif %}
+    {% if trial_balance_versions %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>النسخة</th>
+                    <th>اسم الملف</th>
+                    <th>تاريخ الرفع</th>
+                    <th>ملاحظة</th>
+                    <th>التبويبات المنقولة</th>
+                    <th>مصدر النقل</th>
+                    <th>الحالة</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for version in trial_balance_versions %}
+                <tr>
+                    <td>V{{ version.version_number }}</td>
+                    <td>{{ version.original_name or '-' }}</td>
+                    <td>{{ version.uploaded_at.strftime('%Y-%m-%d %H:%M') if version.uploaded_at else '-' }}</td>
+                    <td>{{ version.note or '-' }}</td>
+                    <td>{{ version.auto_tab_matches_count or 0 }}</td>
+                    <td>{{ version.carry_forward_source_label or "-" }}</td>
+                    <td>{% if version.is_current %}<span class="badge bg-success-lt">الحالية</span>{% else %}<span class="badge bg-secondary-lt">سابقـة</span>{% endif %}</td>
+                    <td>
+                        {% if not version.is_current %}
+                        <form method="post" action="/files/{{ file.id }}/trial-balance/versions/{{ version.id }}/activate" class="m-0">
+                            <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+                            <button class="button button-secondary" type="submit">اعتماد كنسخة حالية</button>
+                        </form>
+                        {% else %}
+                        <span class="muted">معتمدة الآن</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted mb-0">لا توجد نسخ محفوظة بعد.</p>
+    {% endif %}
+</div>

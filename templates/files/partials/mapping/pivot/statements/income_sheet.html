@@ -1,0 +1,41 @@
+<div class="tab-panel hidden" data-tab-panel="statement-sheets" data-tab-name="income-sheet">
+    <div class="section-slab shadow-softpanel mb-4">
+        <h2>شيت قائمة الدخل</h2>
+        <div class="detail-grid compact-meta-grid inline-chip-grid mb-3">
+            <div class="detail-box"><span>إجمالي الإيرادات افتتاحي</span><strong>{{ preliminary_statements.income_statement.summary.revenues_opening }}</strong></div>
+            <div class="detail-box"><span>إجمالي الإيرادات ختامي</span><strong>{{ preliminary_statements.income_statement.summary.revenues_closing }}</strong></div>
+            <div class="detail-box"><span>إجمالي المصروفات ختامي</span><strong>{{ preliminary_statements.income_statement.summary.expenses_closing }}</strong></div>
+            <div class="detail-box"><span>صافي نتيجة الفترة</span><strong>{{ preliminary_statements.income_statement.summary.net_result_closing }}</strong><small class="balance-note">{{ preliminary_statements.income_statement.summary.closing_result_label }}</small></div>
+        </div>
+        <div class="overflow-x-auto rounded-[18px] border border-slate-200 bg-white shadow-softpanel">
+            <table class="min-w-full text-right text-xs">
+                <thead class="bg-slate-50 text-slate-600">
+                    <tr>
+                        <th class="px-3 py-2.5">البند</th>
+                        <th class="px-3 py-2.5">إيضاح تمهيدي</th>
+                        <th class="px-3 py-2.5">افتتاحي</th>
+                        <th class="px-3 py-2.5">وصف الافتتاحي</th>
+                        <th class="px-3 py-2.5">ختامي</th>
+                        <th class="px-3 py-2.5">وصف الختامي</th>
+                        <th class="px-3 py-2.5">عدد الحسابات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for line in preliminary_statements.income_statement.sheet_lines %}
+                    <tr class="{% if line.is_total %}bg-slate-50 font-bold{% elif line.is_summary %}bg-slate-25{% endif %}">
+                        <td class="px-3 py-2.5 font-semibold {{ line.indent_class }}">{{ line.label }}</td>
+                        <td class="px-3 py-2.5">{{ line.note_no }}</td>
+                        <td class="px-3 py-2.5">{{ line.opening_net }}</td>
+                        <td class="px-3 py-2.5">{{ line.opening_description }}</td>
+                        <td class="px-3 py-2.5">{{ line.closing_net }}</td>
+                        <td class="px-3 py-2.5">{{ line.closing_description }}</td>
+                        <td class="px-3 py-2.5">{{ line.row_count }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td class="px-3 py-5 text-center text-slate-500" colspan="7">لا توجد بنود متاحة بعد.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

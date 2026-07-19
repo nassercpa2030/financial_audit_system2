@@ -1,0 +1,35 @@
+<tr id="row-{{ row.row_uid }}" class="{% if row.is_manual %}manual-row-highlight{% endif %}">
+    <td class="px-3 py-2.5"><input type="checkbox" name="selected_row_uids" value="{{ row.row_uid }}" form="bulk-exclude-form" class="bulk-row-checkbox" /></td>
+    <td class="px-3 py-2.5">{{ row.account_display or row.account_name or '-' }}</td>
+    <td class="px-3 py-2.5">{{ row.account_code or '-' }}</td>
+    <td class="px-3 py-2.5">{{ row.account_name or '-' }}</td>
+    <td class="px-3 py-2.5">{{ row.closing_debit or '-' }}</td>
+    <td class="px-3 py-2.5">{{ row.closing_credit or '-' }}</td>
+    <td class="px-3 py-2.5">
+        <div class="inline-action-stack">
+            <form method="post" action="/files/{{ file.id }}/trial-balance/row-decision">
+                <input type="hidden" name="section" value="initial-analysis" />
+                <input type="hidden" name="initial_tab" value="exclusions" />
+                <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+                <input type="hidden" name="sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+                <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+                <input type="hidden" name="row_uid" value="{{ row.row_uid }}" />
+                <input type="hidden" name="decision" value="exclude" />
+                <input type="hidden" name="scroll_to" value="row-{{ row.row_uid }}" />
+                <button class="button button-secondary" type="submit">استبعاد</button>
+            </form>
+            <form method="post" action="/files/{{ file.id }}/trial-balance/manual-row/add">
+                <input type="hidden" name="section" value="initial-analysis" />
+                <input type="hidden" name="initial_tab" value="exclusions" />
+                <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+                <input type="hidden" name="sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+                <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+                <input type="hidden" name="after_row_uid" value="{{ row.row_uid }}" />
+                <button class="button button-primary" type="submit">إضافة صف</button>
+            </form>
+        </div>
+    </td>
+</tr>
+{% if row.is_manual %}
+{% include 'files/partials/initial_analysis/exclusions_parts/_manual_row_editor.html' %}
+{% endif %}

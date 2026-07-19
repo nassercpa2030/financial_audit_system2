@@ -1,0 +1,28 @@
+/* Responsive breakpoints for workspace & layout */
+
+@media (max-width: 1200px) {
+  .workspace-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 992px) {
+  .two-col-grid,
+  .mapping-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .data-table,
+  .app-table,
+  .min-w-full {
+    min-width: 760px;
+  }
+}
+
+.standardized-account-table .form-select { min-width: 180px; }
+.standardized-account-table td, .standardized-account-table th { white-space: nowrap; }

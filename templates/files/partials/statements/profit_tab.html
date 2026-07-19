@@ -1,0 +1,13 @@
+                            <div class="section-slab shadow-softpanel">
+                                <span class="badge">الربح المحاسبي</span>
+                                <h2 class="mt-2">تبويب الربح</h2>
+                                <p class="muted">يعرض هذا التبويب الربح الرسمي كما خرج من قائمة الدخل قبل أي تعديلات زكوية أو وعائية.</p>
+                                <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+                                    {% for line in workspace.profit_tab.lines %}
+                                    <div class="detail-box"><span>{{ line.label }}</span><strong>{{ line.amount or '-' }}</strong></div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="section-slab shadow-softpanel"><ul>{% for note in workspace.profit_tab.notes %}<li>{{ note }}</li>{% endfor %}</ul></div>
+
+                            

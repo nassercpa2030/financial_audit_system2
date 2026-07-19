@@ -1,0 +1,36 @@
+<tr class="manual-row-editor-row">
+    <td colspan="7" class="px-3 py-3">
+        <form method="post" action="/files/{{ file.id }}/trial-balance/manual-row/save" class="manual-row-editor">
+            <input type="hidden" name="section" value="initial-analysis" />
+            <input type="hidden" name="initial_tab" value="exclusions" />
+            <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+            <input type="hidden" name="sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+            <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+            <input type="hidden" name="row_uid" value="{{ row.row_uid }}" />
+            <div class="manual-row-grid">
+                <input class="form-control" type="text" name="account_display" value="{{ row.account_display or '' }}" placeholder="الحساب" />
+                <input class="form-control" type="text" name="account_code" value="{{ row.account_code or '' }}" placeholder="رقم الحساب" />
+                <input class="form-control" type="text" name="account_name" value="{{ row.account_name or '' }}" placeholder="اسم الحساب" />
+                <input class="form-control" type="text" name="opening_debit" value="{{ row.opening_debit or '' }}" placeholder="افتتاحي مدين" />
+                <input class="form-control" type="text" name="opening_credit" value="{{ row.opening_credit or '' }}" placeholder="افتتاحي دائن" />
+                <input class="form-control" type="text" name="period_debit" value="{{ row.period_debit or '' }}" placeholder="حركة مدين" />
+                <input class="form-control" type="text" name="period_credit" value="{{ row.period_credit or '' }}" placeholder="حركة دائن" />
+                <input class="form-control" type="text" name="closing_debit" value="{{ row.closing_debit or '' }}" placeholder="ختامي مدين" />
+                <input class="form-control" type="text" name="closing_credit" value="{{ row.closing_credit or '' }}" placeholder="ختامي دائن" />
+                <input class="form-control" type="text" name="closing_balance" value="{{ row.closing_balance or '' }}" placeholder="رصيد ختامي صافي" />
+            </div>
+            <div class="inline-action-stack mt-2">
+                <button class="button button-primary" type="submit">حفظ الصف اليدوي</button>
+            </div>
+        </form>
+        <form method="post" action="/files/{{ file.id }}/trial-balance/manual-row/delete" class="mt-2">
+            <input type="hidden" name="section" value="initial-analysis" />
+            <input type="hidden" name="initial_tab" value="exclusions" />
+            <input type="hidden" name="standardized_tab" value="{{ standardized_tab }}" />
+            <input type="hidden" name="sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+            <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+            <input type="hidden" name="row_uid" value="{{ row.row_uid }}" />
+            <button class="button button-secondary" type="submit">حذف الصف اليدوي</button>
+        </form>
+    </td>
+</tr>

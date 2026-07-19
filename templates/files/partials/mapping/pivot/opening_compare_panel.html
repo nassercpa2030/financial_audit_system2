@@ -1,0 +1,77 @@
+<div class="tab-panel {% if standardized_tab != 'opening-compare' %}hidden{% endif %}" data-tab-panel="standardized" data-tab-name="opening-compare">
+    <div class="section-slab shadow-softpanel mb-4">
+        <h2>مطابقة الافتتاحي مع إقفال العام السابق</h2>
+        <p class="muted mb-0">يعرض هذا التبويب مقارنة بين الرصيد الختامي المعتمد من آخر ملف مغلق للعميل في العام السابق وبين الرصيد الافتتاحي في الشيت المرفوع للعام الحالي.</p>
+    </div>
+    {% if opening_balance_comparison.available %}
+    <div class="detail-grid compact-meta-grid mb-4">
+        <div class="detail-box"><span>الملف السابق</span><strong>{{ opening_balance_comparison.previous_file.fiscal_year_label }}</strong></div>
+        <div class="detail-box"><span>عدد الحسابات</span><strong>{{ opening_balance_comparison.summary.row_count }}</strong></div>
+        <div class="detail-box"><span>مطابق</span><strong>{{ opening_balance_comparison.summary.matched_count }}</strong></div>
+        <div class="detail-box"><span>غير مطابق</span><strong>{{ opening_balance_comparison.summary.difference_count }}</strong></div>
+        <div class="detail-box"><span>فرق المدين</span><strong>{{ opening_balance_comparison.summary.difference_debit }}</strong></div>
+        <div class="detail-box"><span>فرق الدائن</span><strong>{{ opening_balance_comparison.summary.difference_credit }}</strong></div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-3">
+        <label class="form-check m-0">
+            <input class="form-check-input" type="checkbox" data-opening-compare-filter checked>
+            <span class="form-check-label">إظهار الحسابات غير المتطابقة فقط</span>
+        </label>
+        <div class="muted">تتم المطابقة أساسًا على رقم الحساب، مع استخدام اسم الحساب عند غياب الرقم.</div>
+    </div>
+    <div class="overflow-x-auto rounded-[18px] border border-slate-200 bg-white shadow-softpanel">
+        <table class="min-w-full text-right text-xs">
+            <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                    <th class="px-3 py-2.5">مسلسل</th>
+                    <th class="px-3 py-2.5">رقم الحساب</th>
+                    <th class="px-3 py-2.5">اسم الحساب</th>
+                    <th class="px-3 py-2.5">ختامي سابق مدين</th>
+                    <th class="px-3 py-2.5">ختامي سابق دائن</th>
+                    <th class="px-3 py-2.5">افتتاحي حالي مدين</th>
+                    <th class="px-3 py-2.5">افتتاحي حالي دائن</th>
+                    <th class="px-3 py-2.5">فرق مدين</th>
+                    <th class="px-3 py-2.5">فرق دائن</th>
+                    <th class="px-3 py-2.5">الحالة</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for row in opening_balance_comparison.rows %}
+                <tr data-opening-compare-row data-has-difference="{{ '1' if row.has_difference else '0' }}">
+                    <td class="px-3 py-2.5">{{ row.sequence }}</td>
+                    <td class="px-3 py-2.5">{{ row.account_code }}</td>
+                    <td class="px-3 py-2.5">{{ row.account_name }}</td>
+                    <td class="px-3 py-2.5">{{ row.previous_closing_debit or '' }}</td>
+                    <td class="px-3 py-2.5">{{ row.previous_closing_credit or '' }}</td>
+                    <td class="px-3 py-2.5">{{ row.current_opening_debit or '' }}</td>
+                    <td class="px-3 py-2.5">{{ row.current_opening_credit or '' }}</td>
+                    <td class="px-3 py-2.5">{{ row.difference_debit or '' }}</td>
+                    <td class="px-3 py-2.5">{{ row.difference_credit or '' }}</td>
+                    <td class="px-3 py-2.5">
+                        <span class="badge {% if row.has_difference %}bg-red-lt text-red{% else %}bg-green-lt text-green{% endif %}">{{ row.status_label }}</span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td class="px-3 py-5 text-center text-slate-500" colspan="10">لا توجد حسابات جاهزة للمقارنة.</td></tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="table-total-row">
+                    <td colspan="3">الإجمالي</td>
+                    <td>{{ opening_balance_comparison.summary.previous_closing_debit }}</td>
+                    <td>{{ opening_balance_comparison.summary.previous_closing_credit }}</td>
+                    <td>{{ opening_balance_comparison.summary.current_opening_debit }}</td>
+                    <td>{{ opening_balance_comparison.summary.current_opening_credit }}</td>
+                    <td>{{ opening_balance_comparison.summary.difference_debit }}</td>
+                    <td>{{ opening_balance_comparison.summary.difference_credit }}</td>
+                    <td>{% if opening_balance_comparison.summary.is_balanced %}مطابق{% else %}يوجد فرق{% endif %}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    {% else %}
+    <div class="section-slab shadow-softpanel">
+        <p class="mb-0 text-slate-600">{{ opening_balance_comparison.reason }}</p>
+    </div>
+    {% endif %}
+</div>

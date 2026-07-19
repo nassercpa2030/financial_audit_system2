@@ -1,0 +1,8 @@
+{% include "files/partials/initial_analysis/header_and_tabs.html" %}
+{% if tb_preview %}
+{% include "files/partials/initial_analysis/columns_panel.html" %}
+{% include "files/partials/initial_analysis/exclusions_panel.html" %}
+{% else %}
+{% include "files/partials/initial_analysis/empty_state.html" %}
+{% endif %}
+                        </div>

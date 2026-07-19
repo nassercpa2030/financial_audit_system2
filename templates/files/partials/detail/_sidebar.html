@@ -1,0 +1,20 @@
+<aside class="sidebar-panel detail-sidebar-panel sidebar-collapsible sidebar-collapsed" data-sidebar-panel>
+    <h2 class="sidebar-title">خريطة العمل داخل الملف</h2>
+    <p class="sidebar-subtitle">الملصقات الرئيسية تجمع مراحل العمل، وتحت كل ملصق تظهر الواجهات الفرعية الخاصة به.</p>
+    <div class="sidebar-menu grouped-sidebar-menu">
+        {% for group in file_navigation %}
+        <div class="sidebar-group {% if group.active %}active{% endif %}" data-sidebar-group>
+            <button type="button" class="sidebar-group-label sidebar-group-toggle" data-sidebar-toggle aria-expanded="{% if group.active %}true{% else %}false{% endif %}">
+                <span class="sidebar-group-icon"><i class="{{ group.icon }}"></i></span>
+                <span>{{ group.label }}</span>
+                <span class="sidebar-group-arrow"><i class="ti ti-chevron-down"></i></span>
+            </button>
+            <div class="sidebar-submenu {% if not group.active %}hidden{% endif %}" data-sidebar-submenu>
+                {% for item in group.children %}
+                <a class="sidebar-item sidebar-subitem {% if item.active %}active{% endif %}" href="{{ item.url }}" data-sidebar-link>{{ item.label }}</a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</aside>

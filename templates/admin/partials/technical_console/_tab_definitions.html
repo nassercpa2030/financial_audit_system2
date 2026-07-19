@@ -1,0 +1,161 @@
+{# Definitions tab partial — extracted from technical_console.html #}
+<div class="row g-3">
+    <div class="col-12 col-xl-8">
+        <div class="card app-card shadow-softpanel h-100">
+            <div class="card-header-clean d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                <div>
+                    <h3 class="card-title mb-1">التعريفات الفنية الهرمية</h3>
+                    <div class="text-secondary">العنوان الرئيسي ← العنوان الفرعي ← التفصيل، مع إظهار الاسم الفعلي بعد override عند وجوده.</div>
+                </div>
+                <span class="badge bg-green-lt text-green">التعديل اليدوي مفعل مبدئيًا</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table app-table">
+                    <thead>
+                        <tr>
+                            <th>ID/Code</th>
+                            <th>النوع</th>
+                            <th>القائمة</th>
+                            <th>العنوان الظاهر</th>
+                            <th>الاسم الإنجليزي</th>
+                            <th>الأب</th>
+                            <th>المعيار</th>
+                            <th>الترتيب</th>
+                            <th>Override</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in definition_lines %}
+                        <tr>
+                            <td><strong>{{ row.code }}</strong><div class="text-secondary small">Path #{{ row.path_id }}</div></td>
+                            <td>
+                                {% if row.row_type == 'main_section' %}<span class="badge bg-blue-lt text-blue">رئيسي</span>
+                                {% elif row.row_type == 'sub_section' %}<span class="badge bg-orange-lt text-orange">فرعي</span>
+                                {% else %}<span class="badge bg-green-lt text-green">تفصيل</span>{% endif %}
+                            </td>
+                            <td>{{ row.statement_name }}</td>
+                            <td class="{{ 'ps-4' if row.row_type == 'sub_section' else 'ps-5' if row.row_type == 'detail' else '' }}">
+                                <div>{{ row.title_ar }}</div>
+                                {% if row.original_title_ar != row.title_ar %}<div class="small text-secondary">الأصل: {{ row.original_title_ar }}</div>{% endif %}
+                            </td>
+                            <td>{{ row.title_en }}</td>
+                            <td>{{ row.parent_title }}</td>
+                            <td>{{ row.standard_code }}</td>
+                            <td>{{ row.sort_order }}</td>
+                            <td>{% if row.has_override %}<span class="badge bg-azure-lt text-azure">نعم</span>{% else %}<span class="badge bg-secondary-lt text-secondary">لا</span>{% endif %}</td>
+                            <td><a class="btn btn-sm btn-outline-primary" href="/admin/technical?tab=definitions&edit_path_id={{ row.path_id }}">تحرير</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-xl-4">
+        <div class="card app-card shadow-softpanel h-100">
+            <div class="card-header-clean">
+                <h3 class="card-title mb-1">تحرير التعريف الفني</h3>
+                <div class="text-secondary">يتم حفظ قيم العرض المعدلة دون حذف الأصل. التحرير الحالي يتم على مستوى مسار التبويب المحدد.</div>
+            </div>
+            <div class="card-body">
+                {% if edit_path %}
+                <form method="post" action="/admin/technical/definitions/{{ edit_path.id }}/update" class="row g-3">
+                    <div class="col-12">
+                        <div class="text-secondary small">المسار الأصلي</div>
+                        <div><strong>{{ edit_path.statement_name }}</strong></div>
+                        <div class="small">{{ edit_path.main_tab }} ← {{ edit_path.sub_tab }} ← {{ edit_path.detail_tab }}</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">العنوان الرئيسي بالعربية (Override)</label>
+                        <input class="form-control" name="display_main_tab_ar" value="{{ edit_path.display_main_tab_ar or '' }}" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">العنوان الفرعي بالعربية (Override)</label>
+                        <input class="form-control" name="display_sub_tab_ar" value="{{ edit_path.display_sub_tab_ar or '' }}" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">التفصيل بالعربية (Override)</label>
+                        <input class="form-control" name="display_detail_tab_ar" value="{{ edit_path.display_detail_tab_ar or '' }}" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">العنوان الرئيسي بالإنجليزية</label>
+                        <input class="form-control" name="display_main_tab_en" value="{{ edit_path.display_main_tab_en or '' }}" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">العنوان الفرعي بالإنجليزية</label>
+                        <input class="form-control" name="display_sub_tab_en" value="{{ edit_path.display_sub_tab_en or '' }}" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">التفصيل بالإنجليزية</label>
+                        <input class="form-control" name="display_detail_tab_en" value="{{ edit_path.display_detail_tab_en or '' }}" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">رقم المعيار (Override)</label>
+                        <input class="form-control" name="standard_code_override" value="{{ edit_path.standard_code_override or '' }}" placeholder="مثال: IAS 1" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">الترتيب</label>
+                        <input type="number" class="form-control" name="sort_order" value="{{ edit_path.sort_order }}" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-check">
+                            <input class="form-check-input" type="checkbox" name="is_active" value="1" {% if edit_path.is_active %}checked{% endif %}>
+                            <span class="form-check-label">نشط</span>
+                        </label>
+                    </div>
+                    <div class="col-12 d-flex gap-2 flex-wrap">
+                        <button class="btn btn-primary" type="submit">حفظ التعديل</button>
+                        <a class="btn btn-outline-secondary" href="/admin/technical?tab=definitions">إلغاء</a>
+                    </div>
+                </form>
+                {% else %}
+                <div class="empty">
+                    <div class="empty-header">DEF</div>
+                    <p class="empty-title">اختر أي سطر من الجدول</p>
+                    <p class="empty-subtitle text-secondary">سيظهر هنا نموذج التعديل اليدوي للتعريف الفني المحدد، مع الحفاظ على الأصل داخل قاعدة البيانات.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card app-card shadow-softpanel">
+    <div class="card-header-clean">
+        <h3 class="card-title mb-1">المسارات الأساسية الحالية</h3>
+        <div class="text-secondary">هذه هي السجلات الفعلية الحالية لمسارات التبويب في قاعدة البيانات بعد تطبيق أي override محفوظ.</div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table app-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>الكود</th>
+                    <th>القائمة</th>
+                    <th>الرئيسي الفعلي</th>
+                    <th>الفرعي الفعلي</th>
+                    <th>التفصيل الفعلي</th>
+                    <th>EN</th>
+                    <th>المعيار</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in classification_paths %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.public_code }}</td>
+                    <td>{{ row.statement_name }}</td>
+                    <td>{{ row.effective_main_tab_ar }}</td>
+                    <td>{{ row.effective_sub_tab_ar }}</td>
+                    <td>{{ row.effective_detail_tab_ar }}</td>
+                    <td>{{ row.display_detail_tab_en }}</td>
+                    <td>{{ row.standard_code }}</td>
+                    <td>{% if row.is_active %}<span class="badge bg-green-lt text-green">نشط</span>{% else %}<span class="badge bg-secondary-lt text-secondary">معطل</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

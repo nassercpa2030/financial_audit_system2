@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سجل العملاء</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="page app-shell">
+<header class="navbar navbar-expand-md navbar-light d-print-none app-navbar shadow-sm">
+  <div class="container-xl">
+    <div class="navbar-brand pe-0"><div><div class="app-brand-title">سجل العملاء</div><div class="app-brand-subtitle">قاعدة العملاء الدائمة وربطها بالملفات التاريخية</div></div></div>
+    <div class="navbar-nav flex-row order-md-last gap-2">
+      <a class="btn btn-outline-primary" href="/files/">الملفات</a>
+      <a class="btn btn-primary" href="/">الرئيسية</a>
+    </div>
+  </div>
+</header>
+<div class="page-wrapper"><div class="container-xl py-4">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card app-card">
+        <div class="card-header"><h3 class="card-title m-0">{% if editing_client_id %}تعديل العميل{% else %}إضافة عميل جديد{% endif %}</h3></div>
+        <div class="card-body">
+          {% if errors %}<div class="alert alert-danger"><ul class="mb-0">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+          <form method="post" action="{% if editing_client_id %}/clients/{{ editing_client_id }}/update{% else %}/clients/{% endif %}">
+            <input type="hidden" name="acting_user_id" value="{{ acting_user_id or '' }}" />
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label">اسم العميل بالعربية</label><input class="form-control" name="name_ar" value="{{ form.name_ar }}" required /></div>
+              <div class="col-12"><label class="form-label">الرقم الموحد</label><input class="form-control" name="unified_number" value="{{ form.unified_number }}" required /></div>
+              <div class="col-12"><label class="form-label">رقم الهاتف</label><input class="form-control" name="phone" value="{{ form.phone }}" /></div>
+              <div class="col-12"><label class="form-label">مجموعة المراجعة</label><select class="form-select" name="audit_team_id"><option value="">بدون مجموعة افتراضية</option>{% for team in teams %}<option value="{{ team.id }}" {% if form.audit_team_id == (team.id|string) %}selected{% endif %}>{{ team.name_ar }}</option>{% endfor %}</select></div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+              {% if editing_client_id %}<a class="btn btn-outline-secondary" href="/clients/">إلغاء التعديل</a>{% endif %}
+              <button class="btn btn-primary" type="submit">{% if editing_client_id %}حفظ التعديل{% else %}حفظ العميل{% endif %}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card app-card">
+        <div class="card-header"><h3 class="card-title m-0">العملاء المسجلون</h3></div>
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table table-nowrap app-table">
+            <thead><tr><th>العميل</th><th>الرقم الموحد</th><th>الهاتف</th><th>المجموعة</th><th>الملفات</th><th>الإجراءات</th></tr></thead>
+            <tbody>
+              {% for client in clients %}
+              <tr>
+                <td><strong>{{ client.name_ar }}</strong></td>
+                <td>{{ client.unified_number }}</td>
+                <td>{{ client.phone or '—' }}</td>
+                <td>{{ client.audit_team.name_ar if client.audit_team else '—' }}</td>
+                <td>{{ client.files|length }}</td>
+                <td class="d-flex gap-1">
+                  <a class="btn btn-sm btn-primary" href="/clients/{{ client.id }}{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">فتح</a>
+                  <a class="btn btn-sm btn-outline-primary" href="/clients/?edit_client_id={{ client.id }}{% if acting_user_id %}&acting_user_id={{ acting_user_id }}{% endif %}">تعديل</a>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="6" class="text-center text-secondary py-4">لا يوجد عملاء مسجلون بعد.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+</body>
+</html>

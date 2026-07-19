@@ -1,0 +1,50 @@
+.mapping-card { padding: 0; }
+.mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mapping-row-card h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+}
+
+.mapping-row-card {
+  border: 1px solid #e6edf5;
+  background: #fbfdff;
+}
+
+.mapping-row-card {
+  padding: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.mapping-field {
+  display: block;
+}
+
+.alert {
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+}
+
+.alert-error,
+.alert-danger {
+  background: #fff1f2;
+  color: #b42318;
+  border: 1px solid #fecdd3;
+}
+
+.alert-success {
+  background: #ecfdf3;
+  color: #027a48;
+  border: 1px solid #abefc6;
+}
+
+.empty-state,
+.empty-state-card {
+  text-align: center;
+}
+
+.hidden { display: none !important; }

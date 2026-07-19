@@ -1,0 +1,26 @@
+<div class="table-card preview-table-card shadow-softpanel">
+    <div class="table-header">
+        <div>
+            <h2>المعاينة الخام للورقة المختارة</h2>
+            <p class="muted">نعرض أول {{ tb_preview.preview_row_limit }} صفوف كما وردت من الورقة الحالية قبل أي تنظيف.</p>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <table class="data-table preview-data-table header-wrap-table">
+            <thead>
+                <tr>
+                    <th>الصف</th>
+                    {% for header in tb_preview.headers %}<th>{{ header }}</th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in tb_preview.rows %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    {% for cell in row %}<td class="preview-cell">{{ cell or '-' }}</td>{% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

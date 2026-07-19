@@ -1,0 +1,7 @@
+</form>
+<form id="standardized-excel-import-form" method="post" action="/files/{{ file.id }}/mapping/import-standardized-excel" enctype="multipart/form-data" class="hidden">
+    <input type="hidden" name="sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+    <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+    <input type="hidden" name="initial_tab" value="{{ initial_tab }}" />
+    <input type="hidden" name="standardized_tab" value="accounts" />
+</form>

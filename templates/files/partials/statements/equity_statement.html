@@ -1,0 +1,28 @@
+                            <div class="section-slab shadow-softpanel">
+                                <span class="badge">حقوق الملكية</span>
+                                <h2 class="mt-2">قائمة التغيرات في حقوق الملكية</h2>
+                                <p class="muted">تعرض هذه القائمة حركة أموال الملاك من أول الفترة إلى آخرها، مع ربط صافي الربح والدخل الشامل الآخر وحقوق الملكية النهائية بالمركز المالي.</p>
+                                <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+                                    <div class="detail-box"><span>إجمالي حقوق الملكية آخر الفترة</span><strong>{{ workspace.equity_statement.summary.closing_total or '-' }}</strong></div>
+                                    <div class="detail-box"><span>حقوق الملكية في المركز المالي</span><strong>{{ workspace.equity_statement.summary.balance_sheet_equity or '-' }}</strong></div>
+                                    <div class="detail-box"><span>فرق الربط</span><strong>{{ workspace.equity_statement.summary.bridge_difference or '-' }}</strong></div>
+                                    <div class="detail-box"><span>حالة الربط</span><strong>{{ workspace.equity_statement.summary.bridge_status or '-' }}</strong></div>
+                                </div>
+                            </div>
+                            <div class="table-card preview-table-card shadow-softpanel">
+                                <div class="table-wrapper">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr><th>البند</th>{% for col in workspace.equity_statement.columns %}<th>{{ col }}</th>{% endfor %}</tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for row in workspace.equity_statement.rows %}
+                                            <tr><td>{{ row["label"] }}</td>{% for value in row["values"] %}<td>{{ value or '-' }}</td>{% endfor %}</tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="section-slab shadow-softpanel"><ul>{% for note in workspace.equity_statement.notes %}<li>{{ note }}</li>{% endfor %}</ul></div>
+
+                            

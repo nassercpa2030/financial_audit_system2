@@ -1,0 +1,3 @@
+User asked to continue the decomposition with emphasis on one responsibility per file.
+Assistant split navigation, carry-forward orchestration, balance-sheet helper utilities, overview root/creation routes, overview review routes, and trial-balance mapping routes into focused internal parts while preserving wrappers.
+Assistant also restored compatibility for legacy route-level test patching and re-ran targeted verification suites successfully.

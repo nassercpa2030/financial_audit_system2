@@ -1,0 +1,141 @@
+{% set workspace = statements_workspace %}
+{% set show_comparative = workspace.notes_payload.show_comparative if workspace and workspace.notes_payload else false %}
+<div class="overview-stack">
+    <div class="section-slab shadow-softpanel">
+        <span class="badge">القوائم الأولية</span>
+        <h1 class="page-title mt-2">نواة الإيضاحات والقوائم</h1>
+        <p class="muted">هذه الصفحات تبني الإيضاحات والقوائم من النموذج المعياري بعد التبويب. القيم التفصيلية تُسحب من الحسابات المعيارية، بينما تُحسب المجاميع الفرعية والنهائية داخل المحرك.</p>
+    </div>
+
+    {% if not workspace.available %}
+    <div class="section-slab shadow-softpanel">
+        <h2>لا توجد بيانات جاهزة بعد</h2>
+        <p class="muted">يلزم رفع ميزان المراجعة واعتماد الورقة والهيدر ثم استكمال التبويب حتى تظهر الإيضاحات والقوائم الأولية هنا.</p>
+        <div class="pill-row">
+            <a class="button button-primary" href="/files/{{ file.id }}/trial-balance/upload">رفع ميزان المراجعة</a>
+            <a class="button button-secondary" href="/files/{{ file.id }}/mapping/accounts">فتح صفحة التبويب</a>
+        </div>
+    </div>
+    {% else %}
+
+    <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+        <div class="detail-box">
+            <span>الإيضاحات التمهيدية</span>
+            <strong>{{ workspace.completeness.general_disclosures or 0 }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>الإيضاحات الإضافية</span>
+            <strong>{{ workspace.completeness.supplementary_disclosures or 0 }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>مجموع مجموعات الإيضاحات</span>
+            <strong>{{ workspace.completeness.total_note_groups or 0 }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>حالة التحقق</span>
+            <strong>{{ 'سليم' if workspace.validation.status == 'passed' else 'يحتاج مراجعة' }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>روابط الإيضاحات المطابقة</span>
+            <strong>{{ workspace.completeness.linked_notes_matched or 0 }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>روابط تحتاج مراجعة</span>
+            <strong>{{ (workspace.completeness.linked_notes_mismatch or 0) + (workspace.completeness.linked_notes_missing or 0) }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>ملاحظات التحقق</span>
+            <strong>{{ workspace.validation.summary.issues_count or 0 }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>فحوص التحقق المتقاطع</span>
+            <strong>{{ workspace.cross_checks.summary.total_checks or 0 }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>فشل التحقق المتقاطع</span>
+            <strong>{{ workspace.cross_checks.summary.failed_count or 0 }}</strong>
+        </div>
+        <div class="detail-box">
+            <span>فحوص ناقصة</span>
+            <strong>{{ workspace.cross_checks.summary.missing_count or 0 }}</strong>
+        </div>
+    </div>
+
+    {% if workspace.validation.summary.issues_count %}
+    <div class="section-slab shadow-softpanel mt-3">
+        <span class="badge {% if workspace.validation.status == 'passed' %}bg-green-lt{% else %}bg-yellow-lt{% endif %}">التحقق الآلي</span>
+        <h2 class="mt-2">ملخص الاتساق والمطابقات</h2>
+        {% if workspace.validation.errors %}
+        <ul>
+            {% for issue in workspace.validation.errors[:4] %}
+            <li>{{ issue.message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% if workspace.validation.warnings %}
+        <ul>
+            {% for issue in workspace.validation.warnings[:4] %}
+            <li>{{ issue.message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    
+    {% if workspace.cross_checks.summary.total_checks %}
+    <div class="section-slab shadow-softpanel mt-3">
+        <span class="badge bg-indigo-lt">Cross Checks</span>
+        <h2 class="mt-2">تحقق متقاطع بين القوائم والإيضاحات</h2>
+        <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+            <div class="detail-box"><span>ناجح</span><strong>{{ workspace.cross_checks.summary.passed_count or 0 }}</strong></div>
+            <div class="detail-box"><span>فشل</span><strong>{{ workspace.cross_checks.summary.failed_count or 0 }}</strong></div>
+            <div class="detail-box"><span>تحذير</span><strong>{{ workspace.cross_checks.summary.warning_count or 0 }}</strong></div>
+            <div class="detail-box"><span>ناقص</span><strong>{{ workspace.cross_checks.summary.missing_count or 0 }}</strong></div>
+        </div>
+        {% set flagged_checks = workspace.cross_checks.checks | selectattr('status', 'ne', 'passed') | list %}
+        {% if flagged_checks %}
+        <ul class="mt-3">
+            {% for item in flagged_checks[:6] %}
+            <li><strong>{{ item.label }}</strong> — {{ item.message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if workspace.statement_linkage.summary.total_notes %}
+    <div class="section-slab shadow-softpanel mt-3">
+        <span class="badge bg-blue-lt">ربط TB ↔ Notes ↔ Statements</span>
+        <h2 class="mt-2">ملخص الربط بين الإيضاحات والقوائم</h2>
+        <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+            <div class="detail-box"><span>مطابق</span><strong>{{ workspace.statement_linkage.summary.matched_count or 0 }}</strong></div>
+            <div class="detail-box"><span>اختلاف</span><strong>{{ workspace.statement_linkage.summary.mismatch_count or 0 }}</strong></div>
+            <div class="detail-box"><span>ربط ناقص</span><strong>{{ workspace.statement_linkage.summary.missing_link_count or 0 }}</strong></div>
+            <div class="detail-box"><span>أسطر يتيمة</span><strong>{{ workspace.statement_linkage.summary.orphaned_line_count or 0 }}</strong></div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if active_subpage == 'profit-tab' %}
+        {% include 'files/partials/statements/profit_tab.html' %}
+    {% elif active_subpage == 'adjusted-profit' %}
+        {% include 'files/partials/statements/adjusted_profit.html' %}
+    {% elif active_subpage == 'balance-sheet' %}
+        {% include 'files/partials/statements/balance_sheet.html' %}
+    {% elif active_subpage == 'income-statement' %}
+        {% include 'files/partials/statements/income_statement.html' %}
+    {% elif active_subpage == 'equity-statement' %}
+        {% include 'files/partials/statements/equity_statement.html' %}
+    {% elif active_subpage == 'cash-flow' %}
+        {% include 'files/partials/statements/cash_flow.html' %}
+    {% elif active_subpage in ['financial-position-notes', 'income-statement-notes'] %}
+        {% include 'files/partials/statements/notes.html' %}
+    {% elif active_subpage == 'fixed-assets-note' %}
+        {% include 'files/partials/statements/fixed_assets_note.html' %}
+    {% elif active_subpage == 'zakat-note' %}
+        {% include 'files/partials/statements/zakat_note.html' %}
+    {% endif %}
+
+    {% endif %}
+</div>

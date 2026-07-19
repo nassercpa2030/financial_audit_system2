@@ -1,0 +1,21 @@
+{% if active_subpage == "archive" %}
+    <span class="badge">الأرشيف</span>
+    <h1 class="page-title mt-2">أرشيف ميزان المراجعة والمرفقات</h1>
+    <p class="muted">يعرض هذا القسم حالة الأرشفة والملفات الناتجة عنها داخل نفس واجهة الملف.</p>
+{% elif active_subpage == "profile" %}
+    <span class="badge">بيانات الملف</span>
+    <h1 class="page-title mt-2">الهوية المحاسبية والضريبية للملف</h1>
+    <p class="muted">هذه الإعدادات تتحكم في إطار العرض، والملف الضريبي، وطريقة ترحيل أرباح (خسائر) مبقاة بين قائمة الدخل والمركز المالي.</p>
+{% elif active_subpage == "partners" %}
+    <span class="badge">الشركاء</span>
+    <h1 class="page-title mt-2">جدول الشركاء ونسب الملكية</h1>
+    <p class="muted">هذا الجدول يدوي الآن، وسيغذي لاحقًا توزيع الزكاة وضريبة الدخل حسب نسب الملكية.</p>
+{% elif active_subpage == "assets" %}
+    <span class="badge">الأصول</span>
+    <h1 class="page-title mt-2">تبويب الأصول وجدول الإهلاك</h1>
+    <p class="muted">هذا التبويب أُنشئ الآن كأساس منظم، وسيُستخدم لاحقًا كإيضاح وتحقيق لصحة الأرقام أكثر من كونه أساسًا مبكرًا لإعداد القوائم.</p>
+{% else %}
+    <span class="badge">نظرة عامة</span>
+    <h1 class="page-title mt-2">{{ file.client_name }}</h1>
+    <p class="muted">هذه الصفحة تلخص حالة الملف الحالية قبل الدخول في مراحل رفع الميزان والتحليل الأولي والنموذج المعياري.</p>
+{% endif %}

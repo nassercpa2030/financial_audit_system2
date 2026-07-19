@@ -1,0 +1,15 @@
+<div class="tab-panel {% if standardized_tab != 'statements' %}hidden{% endif %}" data-tab-panel="standardized" data-tab-name="statements">
+    {% set preliminary_statements = standard_model.preliminary_statements %}
+    <div class="rounded-[18px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 shadow-softpanel mb-4">
+        هذه الشاشات أقرب الآن إلى شيتات القوائم الأساسية الفعلية، لكنها ما زالت مخصصة للمراجعة الداخلية قبل بناء الإيضاحات والإخراج النهائي.
+    </div>
+    <div class="tab-strip mb-4">
+        <button type="button" class="tab-button active" data-tab-group="statement-sheets" data-tab-target="overview">نظرة عامة</button>
+        <button type="button" class="tab-button" data-tab-group="statement-sheets" data-tab-target="balance-sheet">شيت المركز المالي</button>
+        <button type="button" class="tab-button" data-tab-group="statement-sheets" data-tab-target="income-sheet">شيت قائمة الدخل</button>
+    </div>
+
+    {% include 'files/partials/mapping/pivot/statements/overview.html' %}
+    {% include 'files/partials/mapping/pivot/statements/balance_sheet.html' %}
+    {% include 'files/partials/mapping/pivot/statements/income_sheet.html' %}
+</div>

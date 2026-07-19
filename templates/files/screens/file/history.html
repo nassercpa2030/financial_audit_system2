@@ -1,0 +1,94 @@
+{% set history = audit_history or {} %}
+<div class="overview-stack">
+    <div class="section-slab shadow-softpanel">
+        <span class="badge">سجل الأحداث</span>
+        <h1 class="page-title mt-2">سجل التعديلات والمتابعة</h1>
+        <p class="muted">هذه الشاشة تعرض آخر العمليات التي نُفذت على الملف مع إمكان تصفية الأحداث حسب القسم أو نوع العملية.</p>
+    </div>
+
+    <div class="detail-grid compact-meta-grid inline-chip-grid">
+        {% for card in history.summary_cards or [] %}
+        <div class="detail-box"><span>{{ card.label }}</span><strong>{{ card.value }}</strong></div>
+        {% endfor %}
+    </div>
+
+    <div class="section-slab shadow-softpanel">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">تصفية حسب القسم</label>
+                <select class="form-select" data-audit-filter="area">
+                    {% for option in history.area_options or [] %}
+                    <option value="{{ option.key }}">{{ option.label }}{% if option.count is defined %} ({{ option.count }}){% endif %}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">تصفية حسب العملية</label>
+                <select class="form-select" data-audit-filter="action">
+                    {% for option in history.action_options or [] %}
+                    <option value="{{ option.key }}">{{ option.label }}{% if option.count is defined %} ({{ option.count }}){% endif %}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">بحث سريع</label>
+                <input class="form-control" type="search" data-audit-filter="search" placeholder="ابحث في الملخص أو اسم المنفذ أو المسار" />
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card preview-table-card shadow-softpanel">
+        <div class="table-header">
+            <div>
+                <h2>آخر الأحداث</h2>
+                <p class="muted">أحدث {{ (history.events or [])|length }} حدثًا مسجلًا على هذا الملف.</p>
+            </div>
+            <a class="button button-secondary" href="{{ active_nav_item.url if active_nav_item else '/files/' ~ file.id ~ '/history' }}">تحديث السجل</a>
+        </div>
+        {% if history.events %}
+        <div class="table-responsive">
+            <table class="table table-vcenter">
+                <thead>
+                    <tr>
+                        <th>الوقت</th>
+                        <th>المنفذ</th>
+                        <th>القسم</th>
+                        <th>العملية</th>
+                        <th>الملخص</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in history.events %}
+                    <tr data-audit-row data-audit-area="{{ event.area_key }}" data-audit-action="{{ event.action_key }}" data-audit-search="{{ (event.summary ~ ' ' ~ event.actor_name ~ ' ' ~ event.request_path)|lower }}">
+                        <td>{{ event.created_at_display }}</td>
+                        <td>{{ event.actor_name }}</td>
+                        <td><span class="badge bg-blue-lt text-blue">{{ event.area_key }}</span></td>
+                        <td><span class="badge bg-azure-lt text-azure">{{ event.action_key }}</span></td>
+                        <td>
+                            <div class="fw-semibold">{{ event.summary }}</div>
+                            <div class="muted mt-1">{{ event.request_method }} — {{ event.request_path }}</div>
+                        </td>
+                        <td>
+                            {% if event.details_items %}
+                            <ul class="mb-0 ps-3">
+                                {% for key, value in event.details_items %}
+                                <li><strong>{{ key }}</strong>: {{ value }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% else %}
+                            <span class="muted">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="section-slab section-slab-muted m-3">
+            <p class="mb-0">لا توجد أحداث مسجلة لهذا الملف حتى الآن.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>

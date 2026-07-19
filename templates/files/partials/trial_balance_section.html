@@ -1,0 +1,13 @@
+<div class="overview-stack">
+    {% include 'files/partials/trial_balance/intro_panel.html' %}
+    {% include 'files/partials/trial_balance/upload_form.html' %}
+    {% include 'files/partials/trial_balance/versions_panel.html' %}
+
+    {% if tb_preview %}
+    {% include 'files/partials/trial_balance/structure_form.html' %}
+    {% include 'files/partials/trial_balance/preview_summary.html' %}
+    {% include 'files/partials/trial_balance/preview_table.html' %}
+    {% else %}
+    {% include 'files/partials/trial_balance/empty_state.html' %}
+    {% endif %}
+</div>

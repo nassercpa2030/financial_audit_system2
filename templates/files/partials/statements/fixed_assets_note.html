@@ -1,0 +1,39 @@
+<div class="section-slab shadow-softpanel">
+    <span class="badge">إيضاح حركي</span>
+    <h2 class="mt-2">إيضاح الأصول الثابتة</h2>
+    <p class="muted">يعرض هذا الإيضاح التكلفة، ومجمع الإهلاك، والقيمة الدفترية من أول الفترة إلى آخرها، مع إظهار صافي الحركة المستنتجة لكل فئة أصل.</p>
+</div>
+<div class="table-card preview-table-card shadow-softpanel">
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>فئة الأصل</th><th>التكلفة أول الفترة</th><th>الإضافات</th><th>الاستبعادات</th><th>التكلفة آخر الفترة</th>
+                    <th>مجمع الإهلاك أول الفترة</th><th>إهلاك الفترة</th><th>مجمع الإهلاك آخر الفترة</th><th>القيمة الدفترية أول الفترة</th><th>القيمة الدفترية آخر الفترة</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in workspace.fixed_assets.rows %}
+                <tr>
+                    <td>{{ row.asset_class }}</td>
+                    <td>{{ row.cost_opening or '-' }}</td>
+                    <td>{{ row.additions or '-' }}</td>
+                    <td>{{ row.disposals or '-' }}</td>
+                    <td>{{ row.cost_closing or '-' }}</td>
+                    <td>{{ row.depreciation_opening or '-' }}</td>
+                    <td>{{ row.depreciation_period or '-' }}</td>
+                    <td>{{ row.depreciation_closing or '-' }}</td>
+                    <td>{{ row.net_book_opening or '-' }}</td>
+                    <td>{{ row.net_book_closing or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+    <div class="detail-box"><span>عدد الأسطر المصدرية</span><strong>{{ workspace.fixed_assets.summary.source_row_count or 0 }}</strong></div>
+    <div class="detail-box"><span>صافي أول الفترة</span><strong>{{ workspace.fixed_assets.summary.net_book_opening or '-' }}</strong></div>
+    <div class="detail-box"><span>صافي آخر الفترة</span><strong>{{ workspace.fixed_assets.summary.net_book_closing or '-' }}</strong></div>
+</div>
+<div class="section-slab shadow-softpanel"><ul>{% for note in workspace.fixed_assets.notes %}<li>{{ note }}</li>{% endfor %}</ul></div>

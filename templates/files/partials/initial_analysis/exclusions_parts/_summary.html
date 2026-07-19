@@ -1,0 +1,7 @@
+<div class="detail-grid compact-meta-grid inline-chip-grid">
+    <div class="detail-box"><span>صفوف معتمدة</span><strong>{{ standard_model.row_count }}</strong></div>
+    <div class="detail-box"><span>صفوف مستبعدة</span><strong>{{ standard_model.dropped_rows }}</strong></div>
+    <div class="detail-box"><span>سبب البناء</span><strong style="font-size:14px; line-height:1.7;">{{ standard_model.reason }}</strong></div>
+</div>
+
+{{ render_balance_summary(standard_model, 'ملخص المجاميع والفروقات في التحليل الأولي') }}

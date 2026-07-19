@@ -1,0 +1,10 @@
+<div class="tab-panel {% if initial_tab != 'exclusions' %}hidden{% endif %}" data-tab-panel="initial" data-tab-name="exclusions">
+    {% set standard_model = tb_preview.standardized_preview.standard_model %}
+    {% if standard_model and standard_model.available %}
+    {% include 'files/partials/initial_analysis/exclusions_parts/_summary.html' %}
+    {% include 'files/partials/initial_analysis/exclusions_parts/_approved_rows.html' %}
+    {% include 'files/partials/initial_analysis/exclusions_parts/_excluded_rows.html' %}
+    {% else %}
+    {% include 'files/partials/initial_analysis/exclusions_parts/_empty_state.html' %}
+    {% endif %}
+</div>

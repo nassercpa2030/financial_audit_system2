@@ -1,0 +1,9 @@
+/* workspace_summary.css — compatibility wrapper
+   Aggregates all sub-modules from workspace_summary/ directory.
+   Existing @import url("workspace_summary.css") continues to work. */
+
+@import url("workspace_summary/_responsive.css");
+@import url("workspace_summary/_fluid_shell.css");
+@import url("workspace_summary/_access_permissions.css");
+@import url("workspace_summary/_balance_summary.css");
+@import url("workspace_summary/_detail_meta_grid.css");

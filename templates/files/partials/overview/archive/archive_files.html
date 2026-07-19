@@ -1,0 +1,18 @@
+<div class="section-slab shadow-softpanel">
+    <h2>ملفات الأرشيف المتاحة</h2>
+    <div class="detail-grid compact-meta-grid inline-chip-grid mb-3">
+        <div class="detail-box"><span>Manifest</span><strong>{% if archive_summary.manifest_name %}متوفر{% else %}غير متوفر{% endif %}</strong></div>
+        <div class="detail-box"><span>JSON النهائي</span><strong>{% if archive_summary.final_json_name %}متوفر{% else %}غير متوفر{% endif %}</strong></div>
+        <div class="detail-box"><span>الأصل المضغوط</span><strong>{% if archive_summary.current_compressed_name %}متوفر{% else %}غير متوفر{% endif %}</strong></div>
+        <div class="detail-box"><span>أرشيف المرفقات</span><strong>{% if archive_summary.supporting_archive_name %}متوفر{% else %}غير متوفر{% endif %}</strong></div>
+    </div>
+    <div class="pill-row">
+        {% if archive_summary.download_links.manifest %}<a class="button button-secondary" href="{{ archive_summary.download_links.manifest }}">تحميل manifest</a>{% endif %}
+        {% if archive_summary.download_links.final_json %}<a class="button button-primary" href="{{ archive_summary.download_links.final_json }}">تحميل JSON النهائي</a>{% endif %}
+        {% if archive_summary.download_links.current_original %}<a class="button button-secondary" href="{{ archive_summary.download_links.current_original }}">تحميل الأصل المضغوط</a>{% endif %}
+        {% if archive_summary.download_links.supporting_archive %}<a class="button button-secondary" href="{{ archive_summary.download_links.supporting_archive }}">تحميل أرشيف المرفقات</a>{% endif %}
+    </div>
+    {% if not archive_summary.manifest_name and not archive_summary.final_json_name %}
+    <p class="muted mt-3 mb-0">بعد تنفيذ الأرشفة ستظهر هنا روابط الملفات الناتجة منها داخل واجهة الملف.</p>
+    {% endif %}
+</div>

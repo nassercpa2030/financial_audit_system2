@@ -1,0 +1,40 @@
+<div class="section-slab shadow-softpanel">
+    <span class="badge">IAS 7 / IFRS 18</span>
+    <h2 class="mt-2">قائمة التدفقات النقدية</h2>
+    <p class="muted">بنيت هذه القائمة بالطريقة غير المباشرة مع فصل أوضح للأنشطة التشغيلية والاستثمارية والتمويلية، وربط مباشر بإيضاحات المركز المالي وقائمة الدخل.</p>
+</div>
+{% for section in workspace.cash_flow.sections %}
+<div class="table-card preview-table-card shadow-softpanel">
+    <div class="table-header">
+        <div>
+            <h2>{{ section.title }}</h2>
+            <p class="muted">القيم في هذا القسم مسحوبة من النموذج المعياري والإيضاحات المرتبطة به، وإجمالي القسم محسوب آليًا.</p>
+        </div>
+        <div class="badge">الإجمالي: {{ section.total or '-' }}</div>
+    </div>
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead><tr><th>البند</th><th>القيمة</th></tr></thead>
+            <tbody>
+                {% for line in section.lines %}
+                <tr><td>{{ line.label }}</td><td>{{ line.amount or '-' }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endfor %}
+<div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+    <div class="detail-box"><span>نقد أول الفترة</span><strong>{{ workspace.cash_flow.summary.cash_opening or workspace.cash_flow.summary.opening_cash or '-' }}</strong></div>
+    <div class="detail-box"><span>نقد آخر الفترة</span><strong>{{ workspace.cash_flow.summary.cash_closing or workspace.cash_flow.summary.closing_cash or '-' }}</strong></div>
+    <div class="detail-box"><span>صافي التغير المحسوب</span><strong>{{ workspace.cash_flow.summary.net_change or '-' }}</strong></div>
+    <div class="detail-box"><span>صافي التغير من النقد</span><strong>{{ workspace.cash_flow.summary.cash_from_notes_change or workspace.cash_flow.summary.expected_net_change or '-' }}</strong></div>
+    <div class="detail-box"><span>فرق المطابقة</span><strong>{{ workspace.cash_flow.summary.reconciliation_difference or '-' }}</strong></div>
+    <div class="detail-box"><span>الحالة</span><strong>{{ workspace.cash_flow.summary.reconciliation_status or '-' }}</strong></div>
+</div>
+<div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+    <div class="detail-box"><span>التشغيلية</span><strong>{{ workspace.cash_flow.summary.operating_total or '-' }}</strong></div>
+    <div class="detail-box"><span>الاستثمارية</span><strong>{{ workspace.cash_flow.summary.investing_total or '-' }}</strong></div>
+    <div class="detail-box"><span>التمويلية</span><strong>{{ workspace.cash_flow.summary.financing_total or '-' }}</strong></div>
+</div>
+<div class="section-slab shadow-softpanel"><ul>{% for note in workspace.cash_flow.notes %}<li>{{ note }}</li>{% endfor %}</ul></div>

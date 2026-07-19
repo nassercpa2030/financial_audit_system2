@@ -1,0 +1,25 @@
+<div class="overview-stack">
+    <div class="section-slab shadow-softpanel">
+        <span class="badge">قيود العمل والتسويات</span>
+        <h1 class="page-title mt-2">قيود العمل داخل الملف</h1>
+        <p class="muted">هذه الشاشة تحفظ قيود التسوية وإعادة التبويب داخل نسخة عمل المراجع فقط. لا يتم تعديل ميزان المراجعة الأصلي، بل تنقسم القيود إلى قيود افتتاحية تؤثر على الافتتاحي المعدل وقيود حركات تؤثر على الحركات المعدلة، ثم يعاد احتساب الرصيد النهائي المعدل.</p>
+    </div>
+
+    {% set adjustments = working_adjustments_context or {} %}
+    {% set auto_entries = adjustments.auto_difference_entries or [] %}
+
+    <div class="detail-grid compact-meta-grid inline-chip-grid">
+        {% set phase_cards = [
+            ('opening', 'الافتتاحي'),
+            ('period', 'الحركات'),
+            ('closing', 'الختامي')
+        ] %}
+        {% for phase_key, phase_label in phase_cards %}
+        {% set phase = adjustments.phase_balances.get(phase_key, {}) %}
+        <div class="detail-box">
+            <span>{{ phase_label }}</span>
+            <strong>{{ phase.debit_total or '0' }} / {{ phase.credit_total or '0' }}</strong>
+            <div class="muted">{{ phase.direction_label or 'لا يوجد فرق' }}</div>
+        </div>
+        {% endfor %}
+    </div>

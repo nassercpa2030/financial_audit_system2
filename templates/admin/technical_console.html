@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>التقنية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="page app-shell">
+    <header class="navbar navbar-expand-md navbar-light d-print-none app-navbar shadow-sm">
+        <div class="container-xl">
+            <div class="navbar-brand pe-0">
+                <div>
+                    <div class="app-brand-title">التقنية</div>
+                    <div class="app-brand-subtitle">وحدة تقنية داخلية شبيهة بروح Odoo Technical لعرض التعريفات والكيانات والأكواد المرجعية</div>
+                </div>
+            </div>
+            <div class="navbar-nav flex-row order-md-last gap-2">
+                <a class="btn btn-outline-primary" href="/admin/access-control">الأدوار والصلاحيات</a>
+                <a class="btn btn-outline-primary" href="/files/">الملفات</a>
+                <a class="btn btn-primary" href="/">الرئيسية</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="container-xl py-4">
+            <div class="overview-stack">
+                <div class="section-slab shadow-softpanel">
+                    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+                        <div>
+                            <span class="badge bg-blue-lt text-blue">{{ app_version }}</span>
+                            <h1 class="page-title mt-2 mb-2">{{ app_phase_title }}</h1>
+                            <p class="muted mb-0">{{ app_phase_summary }}</p>
+                            <p class="muted mt-2 mb-0">التالي: {{ app_next_step }}</p>
+                        </div>
+                        <div class="text-secondary text-end">
+                            {% if current_user %}
+                            <div><strong>{{ current_user.full_name }}</strong></div>
+                            <div>{{ current_user.role.name_ar if current_user.role else '—' }}</div>
+                            {% else %}
+                            <div>لا يوجد مستخدم تشغيلي حالي</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    {% for card in summary_cards %}
+                    <div class="col-6 col-md-4 col-xl-2">
+                        <div class="app-stat-card h-100">
+                            <span>{{ card.label }}</span>
+                            <strong>{{ card.value }}</strong>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="alert alert-info mb-0">
+                    ما يظهر هنا يعتمد على البنية الحالية لقاعدة البيانات. هذه الحزمة توحّد التكويد على مستوى المشروع وتربطه بالشاشة التقنية، مع الحفاظ على استقرار المسارات الحالية وعدم كسر الأكواد القديمة ريثما تتم مواءمتها تدريجيًا.
+                </div>
+
+                <div class="tab-strip">
+                    <a class="tab-button {% if active_tab == 'definitions' %}active{% endif %}" href="/admin/technical?tab=definitions">التعريفات الفنية ({{ tab_counts.definitions }})</a>
+                    <a class="tab-button {% if active_tab == 'users' %}active{% endif %}" href="/admin/technical?tab=users">المستخدمون ({{ tab_counts.users }})</a>
+                    <a class="tab-button {% if active_tab == 'teams' %}active{% endif %}" href="/admin/technical?tab=teams">الفرق ({{ tab_counts.teams }})</a>
+                    <a class="tab-button {% if active_tab == 'clients' %}active{% endif %}" href="/admin/technical?tab=clients">العملاء ({{ tab_counts.clients }})</a>
+                    <a class="tab-button {% if active_tab == 'files' %}active{% endif %}" href="/admin/technical?tab=files">الملفات ({{ tab_counts.files }})</a>
+                    <a class="tab-button {% if active_tab == 'versions' %}active{% endif %}" href="/admin/technical?tab=versions">إصدارات الميزان ({{ tab_counts.versions }})</a>
+                    <a class="tab-button {% if active_tab == 'mappings' %}active{% endif %}" href="/admin/technical?tab=mappings">ذاكرة التبويب ({{ tab_counts.mappings }})</a>
+                    <a class="tab-button {% if active_tab == 'standardized-memory' %}active{% endif %}" href="/admin/technical?tab=standardized-memory">ذاكرة النموذج المعياري ({{ tab_counts.standardized_memory }})</a>
+                    <a class="tab-button {% if active_tab == 'archives' %}active{% endif %}" href="/admin/technical?tab=archives">الأرشيف ({{ tab_counts.archives }})</a>
+                    <a class="tab-button {% if active_tab == 'standards' %}active{% endif %}" href="/admin/technical?tab=standards">المعايير ({{ tab_counts.standards }})</a>
+                    <a class="tab-button {% if active_tab == 'prefixes' %}active{% endif %}" href="/admin/technical?tab=prefixes">Prefix Registry ({{ tab_counts.prefixes }})</a>
+                    <a class="tab-button {% if active_tab == 'changes' %}active{% endif %}" href="/admin/technical?tab=changes">سجل التغييرات ({{ tab_counts.changes }})</a>
+                </div>
+
+                {% if active_tab == 'definitions' %}
+                {% include "admin/partials/technical_console/_tab_definitions.html" %}
+                {% else %}
+                {% include "admin/partials/technical_console/_tab_data_tables.html" %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+</body>
+</html>

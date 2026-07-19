@@ -1,0 +1,63 @@
+<div class="overflow-x-auto rounded-[18px] border border-slate-200 bg-white shadow-softpanel standardized-account-table">
+    {% include 'files/partials/mapping/accounts_parts/_bulk_toolbar.html' %}
+    <table class="min-w-full text-right text-xs" data-standardized-scope="accounts">
+        <thead class="bg-slate-50 text-slate-600">
+            <tr>
+                <th class="px-3 py-2.5"><input type="checkbox" class="js-select-all-rows" data-bulk-scope="accounts" /></th>
+                <th class="px-3 py-2.5">اسم الحساب</th>
+                <th class="px-3 py-2.5">ختامي مدين</th>
+                <th class="px-3 py-2.5">ختامي دائن</th>
+                <th class="px-3 py-2.5">مصدر الاقتراح</th>
+                <th class="px-3 py-2.5">الثقة</th>
+                <th class="px-3 py-2.5">القائمة</th>
+                <th class="px-3 py-2.5">التصنيف الرئيسي</th>
+                <th class="px-3 py-2.5">المستوى الثاني</th>
+                <th class="px-3 py-2.5">المستوى الثالث</th>
+                <th class="px-3 py-2.5">مصدر التبويب</th>
+                <th class="px-3 py-2.5">حالة الاكتمال</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for row in standard_model.rows %}
+            <tr data-row-container data-row-uid="{{ row.row_uid }}" data-classification-status="{{ row.classification_status or "none" }}" data-classification-origin="{{ row.classification_origin or "" }}" data-classification-filter-source="{{ row.classification_filter_source or "" }}" class="{% if row.classification_status == "none" %}row-classification-missing{% elif row.classification_status == "partial" %}row-classification-partial{% elif row.suggestion_source_label %}row-has-suggestion{% endif %}">
+                <td class="px-3 py-2.5"><input type="checkbox" class="js-row-selector" data-bulk-scope="accounts" data-row-uid="{{ row.row_uid }}" /></td>
+                <td class="px-3 py-2.5">{{ row.account_name or row.account_display or row.account_code or '-' }}</td>
+                <td class="px-3 py-2.5">{{ row.closing_debit or '-' }}</td>
+                <td class="px-3 py-2.5">{{ row.closing_credit or '-' }}</td>
+                <td class="px-3 py-2.5">{{ row.suggestion_source_label or '-' }}</td>
+                <td class="px-3 py-2.5">{{ row.suggestion_confidence or '-' }}</td>
+                <td class="px-3 py-2.5 min-w-[180px]">
+                    <select class="form-select w-full standardized-statement-tab" name="statement_tab__{{ row.row_uid }}" data-row-uid="{{ row.row_uid }}">
+                        {% for option in standard_model.account_statement_options %}
+                        <option value="{{ option }}" {% if row.statement_tab == option %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td class="px-3 py-2.5 min-w-[180px]">
+                    <select class="form-select w-full standardized-main-tab" name="main_tab__{{ row.row_uid }}" data-row-uid="{{ row.row_uid }}">
+                        {% for option in standard_model.account_main_tab_map.get(row.statement_tab, ['غير مبوب']) %}
+                        <option value="{{ option }}" {% if row.main_tab == option %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td class="px-3 py-2.5 min-w-[220px]">
+                    <select class="form-select w-full standardized-sub-tab" name="sub_tab__{{ row.row_uid }}" data-row-uid="{{ row.row_uid }}">
+                        {% for option in standard_model.account_sub_tab_map.get(row.main_tab, ['غير محدد']) %}
+                        <option value="{{ option }}" {% if row.sub_tab == option %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td class="px-3 py-2.5 min-w-[220px]">
+                    <select class="form-select w-full standardized-detail-tab" name="detail_tab__{{ row.row_uid }}" data-row-uid="{{ row.row_uid }}">
+                        {% for option in standard_model.account_detail_tab_map.get(row.main_tab ~ '||' ~ row.sub_tab, ['غير محدد']) %}
+                        <option value="{{ option }}" {% if row.detail_tab == option %}selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td class="px-3 py-2.5"><span data-row-source-badge data-row-uid="{{ row.row_uid }}" class="badge bg-blue-lt text-blue">{{ row.tab_source_display or row.classification_origin_label or '—' }}</span></td>
+                <td class="px-3 py-2.5"><span data-row-status-badge data-row-uid="{{ row.row_uid }}" class="badge {% if row.classification_status == 'none' %}bg-red-lt text-red{% elif row.classification_status == 'partial' %}bg-yellow-lt text-yellow{% else %}bg-green-lt text-green{% endif %}">{{ row.classification_status_label }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,97 @@
+input[type="text"],
+input[type="date"],
+input[type="number"],
+textarea,
+select,
+.theme-select,
+.preview-select,
+.form-control,
+.form-select {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1px solid #cfd8e4;
+  background: #fff;
+  color: var(--app-text);
+  padding: 0.55rem 0.8rem;
+  box-sizing: border-box;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.upload-dropzone {
+  border: 1px dashed #b9c7d8;
+  border-radius: 16px;
+  padding: 1rem;
+  background: #fbfdff;
+}
+
+.submit-row,
+.pill-row,
+.button-group,
+.page-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.button,
+.btn {
+  border-radius: 12px !important;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 0.58rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-primary,
+.button,
+.btn-primary {
+  background: var(--app-primary);
+  color: #fff;
+}
+
+.button-secondary,
+.btn-outline-primary {
+  background: #fff;
+  color: var(--app-primary);
+  border-color: rgba(32, 107, 196, 0.25);
+}
+
+.tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0.25rem 0 1rem;
+}
+
+.tab-button {
+  border: 1px solid rgba(32, 107, 196, 0.16);
+  background: #fff;
+  color: var(--app-text);
+  padding: 0.58rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.tab-button.active {
+  background: var(--app-primary);
+  color: #fff;
+  border-color: var(--app-primary);
+}
+
+.tab-panel.hidden {
+  display: none;
+}

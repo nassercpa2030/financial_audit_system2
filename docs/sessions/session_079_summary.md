@@ -1,0 +1,30 @@
+# session_079_summary
+
+- متابعة نفس الحزمة الكبيرة لإعادة الهيكلة مع الحفاظ على التوافق الخارجي وعدم كسر الروابط أو مسارات الاستيراد الحالية.
+- تفكيك القوالب الثقيلة المتبقية إلى includes أصغر وقابلة لإعادة الاستخدام:
+  - `templates/files/partials/overview_section.html`
+  - `templates/files/partials/trial_balance_section.html`
+  - `templates/files/partials/mapping/pivot_tab.html`
+- إنشاء حزم includes جديدة داخل:
+  - `templates/files/partials/overview/profile/`
+  - `templates/files/partials/overview/archive/`
+  - `templates/files/partials/trial_balance/`
+  - `templates/files/partials/mapping/pivot/` و `templates/files/partials/mapping/pivot/statements/`
+- إعادة استخدام نفس includes الجديدة داخل الشاشات المستقلة:
+  - `templates/files/screens/file/profile.html`
+  - `templates/files/screens/file/archive.html`
+- تفكيك خدمة ODT الثقيلة `app/services/reporting/structured_odt.py` إلى حزمة داخلية أصغر داخل `app/services/reporting/structured_odt_parts/` مع إبقاء الملف القديم كغلاف توافق.
+- تفكيك ملفات JS الخاصة بالتبويب المعياري إلى أجزاء أصغر مع إبقاء المسارات القديمة كأغلفة توافق:
+  - `static/js/standardized_chart/linked_dropdowns_parts/`
+  - `static/js/standardized_chart/bulk_actions_parts/`
+- تبسيط `app/ui/file_screen_registry.py` بإخراج حزمة JS المعيارية إلى ثابت واحد بدل تكرارها في أربع شاشات.
+- التحقق من سلامة التحميل النحوي للقوالب الجديدة عبر Jinja2.
+- نجاح `compileall` للحزمة.
+- نجاح الاختبارات:
+  - `tests/test_reporting_foundation.py`
+  - `tests/test_navigation_order_v380.py`
+  - `tests/test_working_adjustment_exports_v380.py`
+  - `tests/test_tab_settings_and_import_bundle_v323.py`
+  - `tests/test_file_detail_context_lazy_loading_v350.py`
+  - `tests/test_mapping_ui_and_roundtrip_fix_v351.py`
+  - `tests/test_notes_and_zakat_v370.py`

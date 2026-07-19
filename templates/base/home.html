@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="page app-shell">
+    <header class="navbar navbar-expand-md navbar-light d-print-none app-navbar shadow-sm">
+        <div class="container-xl">
+            <div class="navbar-brand navbar-brand-autodark pe-0">
+                <div>
+                    <div class="app-brand-title">{{ app_name }}</div>
+                    <div class="app-brand-subtitle">نظام محلي لإعداد ومراجعة القوائم المالية من ميزان المراجعة</div>
+                </div>
+            </div>
+            <div class="navbar-nav flex-row order-md-last">
+                <div class="nav-item me-3 d-none d-md-flex align-items-center text-muted">الإصدار {{ app_version }}</div>
+                <a class="btn btn-outline-primary" href="/admin/access-control">الأدوار والصلاحيات</a>
+                <a class="btn btn-primary" href="/files/">ملفات العمل</a>
+                <a class="btn btn-outline-primary" href="/clients/">العملاء</a>
+                <a class="btn btn-outline-primary" href="/admin/technical">التقنية</a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar-menu">
+                <div class="navbar-nav">
+                    <a class="nav-link active" href="/">الرئيسية</a>
+                    <a class="nav-link" href="/files/">الملفات</a>
+                    <a class="nav-link" href="/clients/">العملاء</a>
+                    <a class="nav-link" href="/admin/access-control">الأدوار والصلاحيات</a>
+                    <a class="nav-link" href="/admin/technical">التقنية</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="container-xl py-4">
+                        <div class="row g-4 align-items-stretch">
+                <div class="col-12">
+                    <div class="card app-card">
+                        <div class="card-body">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-lg-6">
+                                    <div class="text-secondary mb-1">المستخدم التشغيلي الحالي</div>
+                                    {% if current_user %}
+                                    <div><strong>{{ current_user.full_name }}</strong> — {{ current_user.role.name_ar }}{% if current_user.team %} / {{ current_user.team.name_ar }}{% endif %}</div>
+                                    {% else %}
+                                    <div class="text-muted">لا يوجد مستخدم تشغيلي محدد في الجلسة حاليًا.</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="d-flex gap-2 justify-content-lg-end">
+                                        {% if current_user %}<a class="btn btn-outline-primary" href="/files/">الانتقال إلى الملفات</a>{% else %}<a class="btn btn-primary" href="/auth/login?next=/files/">تسجيل الدخول</a>{% endif %}
+                                        {% if current_user %}
+                                        <form method="post" action="/auth/logout" class="m-0">
+                                            <input type="hidden" name="redirect_to" value="/" />
+                                            <button class="btn btn-outline-danger" type="submit">تسجيل الخروج</button>
+                                        </form>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card card-lg app-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                                <span class="badge bg-azure-lt text-azure">الخط الرسمي 3.9 يعمل محليًا</span>
+                                <a class="btn btn-primary" href="/files/">الانتقال إلى ملفات العمل</a>
+                            </div>
+                            <h1 class="page-title mb-3">لوحة البداية</h1>
+                            <p class="text-muted mb-4">هذه النسخة تعمل الآن فوق الخط الرسمي بعد إغلاق مرحلة التفكيك البنيوي، ومع تركيز حالي على تثبيت الإعدادات التشغيلية وربط معلومات الإصدار والمرحلة بالحالة الفعلية للمشروع.</p>
+                            <div class="row g-3">
+                                <div class="col-sm-4">
+                                    <div class="app-stat-card">
+                                        <span>الإصدار الحالي</span>
+                                        <strong>{{ app_version }}</strong>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="app-stat-card">
+                                        <span>بيئة التشغيل</span>
+                                        <strong>{{ environment }}</strong>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="app-stat-card">
+                                        <span>المرحلة الحالية</span>
+                                        <strong>{{ app_phase_title }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card app-card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title mb-3">ما الذي تغيّر؟</h3>
+                            <ul class="list-unstyled app-feature-list mb-4">
+                                <li><i class="ti ti-check"></i><span>إغلاق مرحلة التفكيك البنيوي وبقاء الخط الرسمي مستقرًا</span></li>
+                                <li><i class="ti ti-check"></i><span>تعميق الربط بين القوائم والإيضاحات والتحققات المتقاطعة</span></li>
+                                <li><i class="ti ti-check"></i><span>بدء تثبيت الإعدادات التشغيلية وربط الإصدار بالحالة الفعلية للمستودع</span></li>
+                            </ul>
+                            <div class="alert alert-info mb-0">{{ app_phase_summary }}</div>
+                            <div class="alert alert-warning mt-3 mb-0">التالي: {{ app_next_step }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+</body>
+</html>

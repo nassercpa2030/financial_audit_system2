@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تفاصيل الملف</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/detail-shell.css" />
+    <link rel="stylesheet" href="/static/css/statements-visuals.css" />
+</head>
+<body>
+{% from 'files/partials/detail/_balance_macros.html' import render_balance_summary %}
+<div class="page app-shell detail-app-shell">
+    <header class="navbar navbar-expand-md navbar-light d-print-none app-navbar shadow-sm">
+        <div class="container-fluid app-fluid-shell">
+            <div class="navbar-brand pe-0">
+                <div>
+                    <div class="app-brand-title">{{ file.client_name }}</div>
+                    <div class="app-brand-subtitle">ملف عمل محلي لإعداد ومراجعة القوائم المالية من ميزان المراجعة</div>
+                </div>
+            </div>
+            <div class="navbar-nav flex-row order-md-last">
+                <a class="btn btn-outline-primary me-2" href="/">الرئيسية</a>
+                <a class="btn btn-outline-primary me-2" href="/files">قائمة الملفات</a>
+                <a class="btn btn-primary" href="/files/new">إنشاء ملف جديد</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="container-fluid app-fluid-shell py-4">
+            <section class="page-card app-body-card">
+                <div class="sidebar-hover-zone" data-sidebar-hover-zone aria-hidden="true"></div>
+                <div class="workspace-shell detail-workspace-shell">
+                    {% include 'files/partials/detail/_sidebar.html' %}
+
+                    <section class="content-panel detail-content-panel">
+                        {% include 'files/partials/detail/_workspace_header.html' %}
+                        {% include 'files/partials/detail/_content_switch.html' %}
+                    </section>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="page-loading-overlay hidden" data-page-loading-overlay><div class="page-loading-card shadow-softpanel"><div class="spinner-border text-primary" role="status"></div><div class="mt-2">جارِ تحميل الصفحة أو تنفيذ العملية...</div></div></div>
+
+    {% include 'files/partials/detail/_scripts.html' %}
+</div>
+</body>
+</html>

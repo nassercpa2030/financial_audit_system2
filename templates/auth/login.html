@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="page app-shell">
+    <div class="page-wrapper">
+        <div class="container-xl py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-xl-4">
+                    <div class="card app-card shadow-softpanel">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-4">
+                                <div class="app-brand-title">Financial Draft System</div>
+                                <div class="text-secondary mt-1">تسجيل الدخول للوصول إلى الملفات وصفحات الإدارة</div>
+                            </div>
+                            {% if error_message %}
+                            <div class="alert alert-danger">{{ error_message }}</div>
+                            {% endif %}
+                            <form method="post" action="/auth/login" class="space-y-3">
+                                <input type="hidden" name="redirect_to" value="{{ next_url or '/files/' }}" />
+                                <div class="mb-3">
+                                    <label class="form-label">اسم المستخدم</label>
+                                    <input class="form-control" type="text" name="username" value="{{ submitted_username or '' }}" required autofocus />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">كلمة المرور</label>
+                                    <input class="form-control" type="password" name="password" required />
+                                </div>
+                                <button class="btn btn-primary w-100" type="submit">دخول</button>
+                            </form>
+                            <div class="alert alert-info mt-4 mb-0 text-center">
+                                للمرة الأولى استخدم المستخدم <strong>admin</strong>. إذا كانت قاعدة البيانات جديدة فغالبًا ستكون كلمة المرور الافتراضية <strong>admin123</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

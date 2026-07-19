@@ -1,0 +1,12 @@
+                        <div class="overview-stack">
+                            <div class="section-slab shadow-softpanel">
+                                <span class="badge">التحليل الأولي</span>
+                                <h1 class="page-title mt-2">فهم بنية الملف قبل بناء النموذج المعياري</h1>
+                                <p class="muted">هنا يوجد تبويبان: الأول للأعمدة والهيدر، والثاني لاستبعاد الصفوف. أي تعديل هنا ينعكس مباشرة على النموذج المعياري.</p>
+                            </div>
+
+                            <div class="tab-strip">
+                                <button type="button" class="tab-button {% if initial_tab == 'columns' %}active{% endif %}" data-tab-group="initial" data-tab-target="columns">الأعمدة والهيدر</button>
+                                <button type="button" class="tab-button {% if initial_tab == 'exclusions' %}active{% endif %}" data-tab-group="initial" data-tab-target="exclusions">استبعاد الصفوف</button>
+                            </div>
+

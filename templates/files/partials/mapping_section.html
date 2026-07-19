@@ -1,0 +1,29 @@
+                        <div class="overview-stack">
+                            <div class="section-slab shadow-softpanel">
+                                <span class="badge">النموذج المعياري</span>
+                                <h1 class="page-title mt-2">صفحة مستقلة للنموذج المعياري</h1>
+                                <p class="muted">هنا شاشة العمل الأساسية لتبويب الحسابات، ومراجعتها تجميعيًا، ثم عرض القوائم الأولية الناتجة مباشرة من شجرة التبويب الحالية.</p>
+                            </div>
+                            <div class="tab-strip">
+                                <button type="button" class="tab-button {% if standardized_tab == 'accounts' %}active{% endif %}" data-tab-group="standardized" data-tab-target="accounts">الحسابات المعيارية</button>
+                                <button type="button" class="tab-button {% if standardized_tab == 'exceptions' %}active{% endif %}" data-tab-group="standardized" data-tab-target="exceptions">استثناءات التبويب</button>
+                                <button type="button" class="tab-button {% if standardized_tab == 'results' %}active{% endif %}" data-tab-group="standardized" data-tab-target="results">نتائج التبويب</button>
+                                <button type="button" class="tab-button {% if standardized_tab == 'pivot' %}active{% endif %}" data-tab-group="standardized" data-tab-target="pivot">مراجعة تجميعية</button>
+                                <button type="button" class="tab-button {% if standardized_tab == 'opening-compare' %}active{% endif %}" data-tab-group="standardized" data-tab-target="opening-compare">مطابقة الافتتاحي</button>
+                                <button type="button" class="tab-button {% if standardized_tab == 'statements' %}active{% endif %}" data-tab-group="standardized" data-tab-target="statements">القوائم الأولية</button>
+                            </div>
+                            {% if tb_preview and tb_preview.standardized_preview.standard_model and tb_preview.standardized_preview.standard_model.available %}
+                            {% set standard_model = tb_preview.standardized_preview.standard_model %}
+                            {{ render_balance_summary(standard_model, 'ملخص المجاميع والفروقات في النموذج المعياري') }}
+                            {% include "files/partials/standardized_validation_panel.html" %}
+                            {% include "files/partials/mapping/accounts_tab.html" %}
+{% include "files/partials/mapping/exceptions_tab.html" %}
+{% include "files/partials/mapping/pivot_tab.html" %}
+{% include "files/partials/mapping/results_tab.html" %}
+                            {% else %}
+                            <div class="empty-state minimal-state">
+                                <h2>النموذج المعياري غير جاهز بعد</h2>
+                                <p class="muted">ارجع إلى صفحة التحليل الأولي واعتمد الهيدر واحفظ ربط الأعمدة أولًا.</p>
+                            </div>
+                            {% endif %}
+                        </div>

@@ -1,0 +1,12 @@
+<form id="standardized-accounts-form" method="post" action="/files/{{ file.id }}/trial-balance/account-tabs" class="space-y-4" autocomplete="off">
+    <input type="hidden" name="section" value="mapping" />
+    <input type="hidden" name="initial_tab" value="{{ initial_tab }}" />
+    <input type="hidden" name="standardized_tab" value="accounts" />
+    <input type="hidden" name="sheet_name" value="{{ tb_preview.selected_sheet_name or '' }}" />
+    <input type="hidden" name="header_row_number" value="{{ tb_preview.header_detection.header_row_number or '' }}" />
+    <div class="submit-row">
+        <button class="button button-primary" type="submit">حفظ تبويب الحسابات</button>
+        <a class="button button-secondary" href="/files/{{ file.id }}/mapping/export-standardized-excel"><i class="ti ti-file-export"></i> تصدير Excel</a>
+        <label class="button button-secondary m-0" for="standardized_excel_file_input"><i class="ti ti-upload"></i> استيراد تحديث Excel</label>
+        <span class="muted">يحمل آخر ملف مبوب محفوظ، ويقبل التحديث عبر External ID عند إعادة رفعه.</span>
+    </div>

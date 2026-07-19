@@ -1,0 +1,34 @@
+{% macro render_balance_summary(standard_model, title='ملخص المجاميع والفروقات') %}
+{% if standard_model and standard_model.available %}
+<div class="section-slab shadow-softpanel mt-3 compact-balance-summary">
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+        <div>
+            <h2 class="m-0">{{ title }}</h2>
+            <p class="muted mb-0 mt-2">عرض مضغوط يركز على التوازن والفروق المهمة بدل البطاقات الطويلة.</p>
+        </div>
+        <div class="badge bg-blue-lt text-blue">الصفوف المبوبة: {{ standard_model.classified_rows_count }}</div>
+    </div>
+    <div class="summary-strip mt-3">
+        {% for phase_key, phase_label, left_value, right_value in [
+            ('opening', 'الافتتاحي', standard_model.totals.opening_debit, standard_model.totals.opening_credit),
+            ('period', 'الحركات', standard_model.totals.period_debit, standard_model.totals.period_credit),
+            ('closing', 'الختامي', standard_model.totals.closing_debit, standard_model.totals.closing_credit),
+        ] %}
+        {% set phase = standard_model.phase_balances[phase_key] %}
+        <div class="summary-chip {% if phase.status == 'balanced' %}is-balanced{% else %}is-alert{% endif %}">
+            <span>{{ phase_label }}</span>
+            <strong>{{ phase.label }}</strong>
+            <small>{{ left_value or '-' }} / {{ right_value or '-' }}</small>
+            <small>الفرق: {{ phase.difference or 0 }}</small>
+            <small>{{ phase.larger_side_label }}{% if phase.status != 'balanced' %} بـ {{ phase.difference or 0 }}{% endif %}</small>
+        </div>
+        {% endfor %}
+        <div class="summary-chip is-neutral">
+            <span>استثناءات التبويب</span>
+            <strong>{{ standard_model.unclassified_rows_count }}</strong>
+            <small>مقترحات: {{ standard_model.suggested_rows_count }}</small>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endmacro %}

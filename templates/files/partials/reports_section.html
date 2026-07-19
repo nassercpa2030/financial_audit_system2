@@ -1,0 +1,84 @@
+
+<div class="d-flex justify-content-end mb-3">
+    <a class="button button-secondary" href="/files/{{ file.id }}/report-settings{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">
+        محرر التقرير
+    </a>
+</div>
+
+{% set reports = reports_context or {} %}
+{% set workspace = statements_workspace %}
+<div class="overview-stack">
+    {% if active_subpage == 'reports' %}
+    <div class="section-slab shadow-softpanel">
+        <span class="badge">ODT Foundation</span>
+        <h1 class="page-title mt-2">التقارير والشيتات</h1>
+        <p class="muted">القالب الحالي يؤسس إخراج ODT معياري يسحب القيم النهائية من القوائم والإيضاحات داخل النظام قبل الطباعة، مع إبقاء المنطق والحسابات داخل البرنامج.</p>
+        <div class="detail-grid compact-meta-grid inline-chip-grid mt-3">
+            <div class="detail-box"><span>محرك الإخراج</span><strong>{{ reports.engine or '-' }}</strong></div>
+            <div class="detail-box"><span>رمز القالب</span><strong>{{ reports.template.code or '-' }}</strong></div>
+            <div class="detail-box"><span>اسم القالب</span><strong>{{ reports.template.title or '-' }}</strong></div>
+            <div class="detail-box"><span>آخر ملف مولد</span><strong>{{ reports.latest_export_name or '-' }}</strong></div>
+        </div>
+    </div>
+
+    <div class="table-card preview-table-card shadow-softpanel">
+        <div class="table-header">
+            <div>
+                <h2>{{ reports.template.title or 'قالب ODT' }}</h2>
+                <p class="muted">{{ reports.template.description or 'قالب إخراج معياري للقوائم والإيضاحات.' }}</p>
+            </div>
+            {% if reports.can_export %}
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="button button-primary" download href="/files/{{ file.id }}/reports/docx/download{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">توليد ملف Word</a>
+                <a class="button button-secondary" download href="/files/{{ file.id }}/reports/odt/download?template_code={{ reports.template.code }}{% if acting_user_id %}&acting_user_id={{ acting_user_id }}{% endif %}">توليد ملف ODT</a>
+            </div>
+            {% else %}
+            <span class="badge bg-orange-lt text-orange">يلزم اكتمال القوائم أولًا</span>
+            {% endif %}
+        </div>
+        <div class="section-slab section-slab-muted m-3">
+            <h3 class="m-0">ما الذي يغطيه هذا القالب الآن؟</h3>
+            <div class="pill-row mt-3">
+                {% for block in reports.blocks or [] %}
+                <span class="pill">{{ block }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="section-slab section-slab-muted m-3">
+            <h3 class="m-0">ملاحظات التنفيذ</h3>
+            <ul class="mt-3 mb-0">
+                {% for note in reports.notes or [] %}
+                <li>{{ note }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% if reports.latest_export_name %}
+        <div class="section-slab section-slab-muted m-3">
+            <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                <div>
+                    <h3 class="m-0">آخر ملف تم توليده</h3>
+                    <p class="muted mb-0 mt-2">{{ reports.latest_export_name }}{% if reports.latest_exported_at %} — {{ reports.latest_exported_at }}{% endif %}</p>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a class="button button-primary" download href="/files/{{ file.id }}/reports/docx/download{% if acting_user_id %}?acting_user_id={{ acting_user_id }}{% endif %}">إعادة توليد Word</a>
+                    <a class="button button-secondary" download href="/files/{{ file.id }}/reports/odt/download?template_code={{ reports.template.code }}{% if acting_user_id %}&acting_user_id={{ acting_user_id }}{% endif %}">إعادة توليد ODT</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% elif active_subpage == 'attachments' %}
+    <div class="section-slab shadow-softpanel">
+        <span class="badge">المرفقات</span>
+        <h1 class="page-title mt-2">المرفقات</h1>
+        <p class="muted">سيتم ربط هذه الصفحة لاحقًا بأرشيف مرفقات الملف والمرفقات الناتجة من التصدير. في هذه النسخة تم تأسيس مخرج ODT داخل صفحة التقارير والشيتات.</p>
+    </div>
+    {% else %}
+    <div class="section-slab shadow-softpanel">
+        <span class="badge">المخرجات والمتابعة</span>
+        <h1 class="page-title mt-2">هذا القسم قيد التوسعة</h1>
+        <p class="muted">النسخة الحالية فعّلت صفحة التقارير والشيتات مع إخراج ODT تأسيسي، وسيتم توسيع بقية عناصر المتابعة في الحزم التالية.</p>
+    </div>
+    {% endif %}
+</div>
