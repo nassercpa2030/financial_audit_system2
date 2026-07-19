@@ -13,3 +13,10 @@ docker compose down
 docker compose up -d --build
 
 
+link to see update 
+http://72.61.162.77:8000/
+or 
+http://srv1065947.hstgr.cloud:8000/
+or
+http://finaudit.nasser-cpa.com:8000/
+
